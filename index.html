@@ -1,0 +1,94 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>聖經問答旅程</title>
+<meta name="claude:search" content="繁體中文聖經問答選擇題遊戲。輸入名稱後逐關答題，累積分數、升級並保留紀錄，每題配有情境背景。">
+<style>
+*{box-sizing:border-box}:root{padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+html,body{margin:0;height:100%}
+body{font-family:"PingFang TC","Noto Sans TC",system-ui,sans-serif;background:linear-gradient(var(--a,#1d2b53),var(--b,#6b4c7a)) fixed;color:#fff}
+main{max-width:460px;margin:auto;padding:20px 16px 32px}
+h1,h2,.q{font-family:"Songti TC","Noto Serif TC",serif}h1{font-size:2rem;margin:8px 0}
+.scene{font-size:4.5rem;text-align:center;margin:8px 0;letter-spacing:8px}
+.card{background:#fffaf0;color:#24203a;border-radius:18px 18px 6px 6px;padding:16px;margin:12px 0}
+.q{font-size:1.25rem;line-height:1.6;margin:0}
+button,input{font:inherit;width:100%;padding:13px;margin:5px 0;border-radius:10px;border:2px solid #d9b25f;background:#fffaf0;color:#24203a;text-align:left}
+button{cursor:pointer}button.main{background:#d9b25f;font-weight:700;text-align:center}
+button:disabled{opacity:.65}button.ok{background:#bfe8c4;border-color:#23713a;opacity:1}button.no{background:#f6c4bd;border-color:#a5332a;opacity:1}
+button:focus-visible{outline:3px solid #fff}
+progress{width:100%;accent-color:#d9b25f}small{opacity:.85}li{margin:4px 0}
+.scene{filter:drop-shadow(0 6px 8px #0008)}.vc{text-align:center;border:6px double #d9b25f;font-size:1.15rem;line-height:1.8}textarea{width:100%;height:90px}
+</style></head><body><main id="app"></main>
+<script>
+// 格式：敘述|答案；類別 p人物 l地點 t事物 n數字
+const F={
+p:["＿建造方舟|挪亞;第一個男人是＿|亞當;第一個女人是＿|夏娃;＿用機弦甩石擊敗歌利亞|大衛;＿帶領以色列人出埃及|摩西;＿在大魚腹中三日三夜|約拿;＿被扔進獅子坑|但以理;＿生下耶穌|馬利亞;＿在約旦河為耶穌施洗|約翰;＿三次不認主|彼得;＿有一件彩衣|約瑟",
+"＿殺了弟弟亞伯|該隱;＿蒙召離開本地，成為多國之父|亞伯拉罕;＿用紅豆湯換了長子名分|以掃;＿夢見天梯|雅各;＿接續摩西帶領百姓進迦南|約書亞;＿的力氣與頭髮有關|參孫;＿跟隨婆婆拿俄米|路得;＿是以色列第一位王|掃羅;＿向神求智慧|所羅門;＿冒死為猶大人向王求情|以斯帖;＿爬上桑樹要看耶穌|撒該;＿出賣了耶穌|猶大",
+"＿是亞倫和摩西的姊姊|米利暗;＿是以色列的女士師|底波拉;＿帶三百人擊敗米甸人|基甸;＿在聖殿中聽見神呼喚他的名字|撒母耳;＿乘旋風升天|以利亞;＿叫乃縵在約旦河沐浴七次|以利沙;＿重建耶路撒冷城牆|尼希米;＿是第一位為主殉道的門徒|司提反;＿在往大馬士革路上遇見主|保羅;＿夜間來見耶穌，談論重生|尼哥德慕;＿被選上代替猶大作使徒|馬提亞;＿是沒有父母、族譜記載的撒冷王|麥基洗德"],
+l:["耶穌降生在＿|伯利恆;耶穌在＿長大|拿撒勒;亞當和夏娃住在＿|伊甸園;以色列人曾在＿為奴|埃及;耶穌被釘十字架的地方叫＿|各各他",
+"摩西在＿領受十誡|西奈山;以色列人圍城後城牆倒塌的是＿|耶利哥;約拿奉命去＿傳道|尼尼微;耶穌在＿受洗|約旦河;耶穌在＿附近呼召打魚的門徒|加利利海;耶穌被捕前在＿禱告|客西馬尼",
+"方舟停在＿山上|亞拉臘;人類建塔、語言被變亂的地方叫＿|巴別;以利亞在＿與巴力先知對決|迦密山;摩西在＿上眺望應許地後去世|尼波山;門徒最先在＿被稱為基督徒|安提阿;約翰在＿海島上看見啟示|拔摩;耶穌在＿的婚宴上把水變為酒|迦拿;耶穌使拉撒路復活的村莊是＿|伯大尼;所羅門在＿建造聖殿|耶路撒冷;亞伯拉罕原本住在迦勒底的＿|吾珥;與所多瑪一同被天火毀滅的是＿|蛾摩拉;復活的耶穌在往＿的路上向兩個門徒顯現|以馬忤斯;保羅出生在＿|大數;耶穌在＿城使寡婦的兒子復活|拿因;耶穌與撒馬利亞婦人談道的城叫＿|敘加;亞伯拉罕獻以撒是在＿地|摩利亞;以利亞曾藏在＿溪旁|基立;掃羅和約拿單戰死在＿山|基利波;耶穌升天後，門徒從＿山回耶路撒冷|橄欖"],
+t:["洪水後立約的記號是＿|彩虹;神用亞當的＿造女人|肋骨;引誘夏娃的是＿|蛇;耶穌用五餅＿餵飽群眾|二魚;博士跟隨＿找到耶穌|星",
+"以色列人在曠野吃的天降食物是＿|嗎哪;神在燃燒的＿中向摩西顯現|荊棘;挪亞放出的鴿子叼回＿葉子|橄欖;浪子的比喻中，父親給兒子戴上＿|戒指;耶穌受洗時，聖靈彷彿＿降下|鴿子",
+"十誡刻在兩塊＿上|石版;基甸用＿試驗神的心意|羊毛;約櫃裡有發過芽的亞倫的＿|杖;先知以利亞在溪旁由＿供養|烏鴉;耶穌說信心若像一粒＿就能移山|芥菜種;大衛為掃羅彈＿解憂|琴;耶利哥城倒塌前，祭司吹的是＿做的角|羊;耶穌說：「我是葡萄樹，你們是＿」|枝子;聰明人把房子蓋在＿上|磐石;最後晚餐時耶穌為門徒洗＿|腳;撒該爬上＿樹要看耶穌|桑;夜間引導以色列人的是＿柱|火;五旬節有＿如火焰顯現|舌頭;兵丁用＿編成冠冕戴在耶穌頭上|荊棘;耶穌說：「我就是生命的＿」|糧;「你的杖，你的＿，都安慰我」|竿;好撒馬利亞人用油和＿倒在傷者的傷處|酒;耶穌用＿和泥醫治瞎子|唾沫;耶穌說駱駝穿過＿的眼，比財主進神的國還容易|針;約拿在城外，神安排＿為他遮蔭|蓖麻"],
+n:["神用＿天創造萬物，第七天安息|六;耶穌揀選了＿個門徒|十二;十誡共有＿條|十;耶穌在第＿日復活|三",
+"洪水時大雨下了＿晝夜|四十;以色列人在曠野漂流＿年|四十;雅各有＿個兒子|十二;耶利哥城破那天百姓繞城＿次|七",
+"亞伯拉罕＿歲時生以撒|一百;猶大為＿塊銀錢出賣耶穌|三十;五旬節那天約有＿人受洗|三千;聖經共有＿卷書|六十六;詩篇共有＿篇|一百五十;耶穌在曠野禁食＿晝夜|四十;以色列共有＿個支派|十二;耶穌說饒恕人要到＿個七次|七十;迷羊比喻中，主人原有＿隻羊|一百;十個童女中聰明的有＿個|五;大衛對戰歌利亞前挑了＿塊光滑石子|五;耶穌到達時，拉撒路在墳墓裡已＿天|四;被扔進火窯的但以理朋友有＿人|三;瑪土撒拉共活了＿歲|九百六十九;彼得三次不認主，是在雞叫＿遍以先（馬可福音）|兩;法老夢中的七頭肥母牛代表＿個豐年|七;耶穌潔淨十個痲瘋病人，回來感謝的有＿個|一;啟示錄寫信給亞西亞的＿個教會|七;方舟中得救的共有＿人|八;耶穌復活後向使徒顯現了＿天|四十;大衛作王共＿年|四十;以利亞求雨時，叫僕人去觀看＿次|七;雅各為娶拉結，起初服事拉班＿年|七"]};
+const REF="神愛世人，甚至將他的獨生子賜給他們|約翰福音 3:16;耶和華是我的牧者，我必不致缺乏|詩篇 23:1;你的話是我腳前的燈，是我路上的光|詩篇 119:105;敬畏耶和華是知識的開端|箴言 1:7;我靠著那加給我力量的，凡事都能做|腓立比書 4:13;凡勞苦擔重擔的人可以到我這裡來，我就使你們得安息|馬太福音 11:28;你要專心仰賴耶和華，不可倚靠自己的聰明|箴言 3:5;應當一無掛慮|腓立比書 4:6;你們要先求他的國和他的義|馬太福音 6:33;我就是道路、真理、生命|約翰福音 14:6;愛是恆久忍耐，又有恩慈|哥林多前書 13:4;要常常喜樂|帖撒羅尼迦前書 5:16;不住地禱告|帖撒羅尼迦前書 5:17;凡事謝恩|帖撒羅尼迦前書 5:18;起初，神創造天地|創世記 1:1;你們是世上的光|馬太福音 5:14;信就是所望之事的實底，是未見之事的確據|希伯來書 11:1;你們要休息，要知道我是神|詩篇 46:10;在我裡面有平安|約翰福音 16:33;壓傷的蘆葦，他不折斷|以賽亞書 42:3;那等候耶和華的必從新得力|以賽亞書 40:31;你不要害怕，因為我與你同在|以賽亞書 41:10;一宿雖然有哭泣，早晨便必歡呼|詩篇 30:5;施比受更為有福|使徒行傳 20:35;你們要將一切的憂慮卸給神，因為他顧念你們|彼得前書 5:7;回答柔和，使怒消退|箴言 15:1;喜樂的心乃是良藥|箴言 17:22;人若在基督裡，他就是新造的人|哥林多後書 5:17;耶穌基督昨日、今日、一直到永遠是一樣的|希伯來書 13:8;你們祈求，就給你們；尋找，就尋見|馬太福音 7:7".split(";").map(x=>x.split("|"));
+const BK="創世記,出埃及記,利未記,民數記,申命記,約書亞記,士師記,路得記,撒母耳記上,撒母耳記下,列王紀上,列王紀下,歷代志上,歷代志下,以斯拉記,尼希米記,以斯帖記,約伯記,詩篇,箴言,傳道書,雅歌,以賽亞書,耶利米書,耶利米哀歌,以西結書,但以理書,何西阿書,約珥書,阿摩司書,俄巴底亞書,約拿書,彌迦書,那鴻書,哈巴谷書,西番雅書,哈該書,撒迦利亞書,瑪拉基書,馬太福音,馬可福音,路加福音,約翰福音,使徒行傳,羅馬書,哥林多前書,哥林多後書,加拉太書,以弗所書,腓立比書,歌羅西書,帖撒羅尼迦前書,帖撒羅尼迦後書,提摩太前書,提摩太後書,提多書,腓利門書,希伯來書,雅各書,彼得前書,彼得後書,約翰一書,約翰二書,約翰三書,猶大書,啟示錄".split(",");
+const TH={p:["聖經人物","🧔👑"],l:["聖經地點","⛰️🏛️"],t:["聖經事物","🌈🕊️"],n:["聖經數字","⭐🔢"],v:["經文金句","📖🕯️"],b:["聖經書卷","📜🪶"]},K=Object.keys(TH);
+const COL=[["#14284b","#2f7a68"],["#5a2a27","#b9773a"],["#2b1f4f","#8a3f5c"],["#0f2440","#3d6f9e"],["#1f3a32","#6d6a2f"],["#3b2418","#7a5a8c"]];
+const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick3=(a,x)=>mix([...new Set(a)].filter(y=>y!==x)).slice(0,3);
+const B=[],add=(c,d,q,a,w,r="",k=r||q)=>B.push({c,d,q,a,w,r,k});
+for(const c in F){const all=F[c].flatMap((s,d)=>s.split(";").map(x=>[...x.split("|"),d]));
+for(const [s,a,d] of all){add(c,d,s.replace("＿","＿＿"),a,pick3(all.map(x=>x[1]),a),"",s);
+if(c=="p")add(c,d,`下列哪一項是「${a}」的事蹟或身分？`,s.replace("＿","此人"),pick3(all.filter(x=>x[1]!==a).map(x=>x[0].replace("＿","此人")),""),"",s)}}
+REF.forEach(([v,r],i)=>{const d=i<8?0:i<16?1:2,h=Math.ceil(v.length/2);add("v",d,`這節經文出自哪裡？「${v}」`,r,pick3(REF.map(x=>x[1]),r),r);add("v",d,`接續下半句：「${v.slice(0,h)}……」`,v.slice(h),pick3(REF.map(x=>x[0].slice(Math.ceil(x[0].length/2))),v.slice(h)),r)});
+BK.forEach((b,i)=>{const old=i<39;add("b",0,`《${b}》屬於舊約還是新約？`,old?"舊約":"新約",[old?"新約":"舊約"],"",b);if(i<65)add("b",1,`《${b}》的下一卷書是？`,BK[i+1],pick3(BK.slice(Math.max(0,i-4),i+6),BK[i+1]),"",b);if(i)add("b",2,`《${b}》的上一卷書是？`,BK[i-1],pick3(BK.slice(Math.max(0,i-5),i+5),BK[i-1]),"",b)});
+const RF={
+p:"創世記 6:14;創世記 2:20;創世記 3:20;撒母耳記上 17:49;出埃及記 12:51;約拿書 1:17;但以理書 6:16;馬太福音 1:25;馬太福音 3:13-16;路加福音 22:61;創世記 37:3;創世記 4:8;創世記 12:1-2、17:5;創世記 25:30-34;創世記 28:12;約書亞記 1:1-2;士師記 16:17;路得記 1:16;撒母耳記上 10:1;列王紀上 3:9;以斯帖記 4:16;路加福音 19:4;馬太福音 26:14-16;出埃及記 15:20;士師記 4:4;士師記 7:7;撒母耳記上 3:4-10;列王紀下 2:11;列王紀下 5:10;尼希米記 2:17、6:15;使徒行傳 7:59;使徒行傳 9:3-6;約翰福音 3:1-3;使徒行傳 1:26;希伯來書 7:1-3",
+l:"馬太福音 2:1;馬太福音 2:23;創世記 2:15;出埃及記 1:13-14;約翰福音 19:17;出埃及記 19:20;約書亞記 6:20;約拿書 3:2;馬可福音 1:9;馬太福音 4:18;馬太福音 26:36;創世記 8:4;創世記 11:9;列王紀上 18:19-20;申命記 34:1-5;使徒行傳 11:26;啟示錄 1:9;約翰福音 2:1-11;約翰福音 11:1;列王紀上 6:1-2、歷代志下 3:1;創世記 11:31;創世記 19:24;路加福音 24:13;使徒行傳 22:3;路加福音 7:11-15;約翰福音 4:5;創世記 22:2;列王紀上 17:3;撒母耳記上 31:8;使徒行傳 1:12",
+t:"創世記 9:13;創世記 2:22;創世記 3:1-6;馬太福音 14:17-21;馬太福音 2:9;出埃及記 16:31;出埃及記 3:2-4;創世記 8:11;路加福音 15:22;馬太福音 3:16;出埃及記 34:1;士師記 6:37;希伯來書 9:4;列王紀上 17:6;馬太福音 17:20;撒母耳記上 16:23;約書亞記 6:4-5;約翰福音 15:5;馬太福音 7:24;約翰福音 13:5;路加福音 19:4;出埃及記 13:21;使徒行傳 2:3;馬太福音 27:29;約翰福音 6:35;詩篇 23:4;路加福音 10:34;約翰福音 9:6;馬太福音 19:24;約拿書 4:6",
+n:"創世記 2:2、出埃及記 20:11;馬太福音 10:1-2;出埃及記 34:28;哥林多前書 15:4;創世記 7:12;民數記 14:33;創世記 35:22;約書亞記 6:15;創世記 21:5;馬太福音 26:15;使徒行傳 2:41;聖經目錄：舊約39卷、新約27卷;詩篇 150篇;馬太福音 4:2;創世記 49:28;馬太福音 18:22;路加福音 15:4;馬太福音 25:2;撒母耳記上 17:40;約翰福音 11:17;但以理書 3:23;創世記 5:27;馬可福音 14:30;創世記 41:26;路加福音 17:15;啟示錄 1:11;彼得前書 3:20;使徒行傳 1:3;撒母耳記下 5:4;列王紀上 18:43;創世記 29:20"};
+B.forEach(x=>{if(F[x.c]){const i=F[x.c].join(";").split(";").findIndex(y=>y.split("|")[0]===x.k);x.r=RF[x.c].split(";")[i]}else if(x.c=="b"){const i=BK.indexOf(x.k);x.r=`聖經目錄（${x.k}是${i<39?"舊約第 "+(i+1):"新約第 "+(i-38)} 卷）`}});
+let db={cur:"",p:{},ai:[]},g;
+try{db=JSON.parse(localStorage.getItem("bq2"))||db}catch(e){}
+const save=()=>{try{localStorage.setItem("bq2",JSON.stringify(db))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const me=()=>db.p[db.cur],done=p=>Object.keys(p.card).length,theme=n=>K[n%6],tier=n=>n<33?0:n<66?1:2;
+const R=["慕道友","門徒","同工","忠心僕人","智慧長者","得勝勇士"],rank=p=>R[Math.min(5,done(p)/20|0)];
+function show(h,n){const c=COL[n==null?0:n%6];document.body.style.setProperty("--a",c[0]);document.body.style.setProperty("--b",c[1]);app.innerHTML=h;scrollTo(0,0)}
+function login(){show(`<div class="scene">📖</div><h1>聖經問答旅程</h1><input id="nm" maxlength="12" placeholder="遊戲者名稱"><button class="main" onclick="start()">開始旅程</button>`+Object.keys(db.p).map((n,i)=>`<button onclick="sw(${i})">繼續：${esc(n)}</button>`).join(""))}
+function start(){const n=nm.value.trim();if(!n)return nm.focus();if(!Object.hasOwn(db.p,n))db.p[n]={card:{}};db.cur=n;save();home()}
+function sw(i){db.cur=Object.keys(db.p)[i];save();home()}
+function home(){const p=me(),d=done(p),nx=Math.max(0,Array.from({length:100},(_,i)=>i).findIndex(i=>!p.card[i]));show(`<h1>${esc(db.cur)}</h1><p>等級：${rank(p)}　已過 ${d} / 100 關</p><progress max="100" value="${d}"></progress><button class="main" onclick="play(${nx})">挑戰第 ${nx+1} 關：${TH[theme(nx)][0]}</button><button onclick="cards()">我的經文卡（${logs(p).length}）</button><button onclick="login()">切換遊戲者</button><p>全部關卡</p><div style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px">${Array.from({length:100},(_,i)=>`<button style="text-align:center;padding:10px 0" ${i&&!p.card[i-1]&&!p.card[i]?"disabled":""} onclick="play(${i})">${i+1}${p.card[i]?"✓":""}</button>`).join("")}</div>`)}
+const hash=t=>{let h=7;for(const c of t)h=Math.imul(h,31)+c.charCodeAt(0)|0;return h>>>0};
+function bankOf(n){const d=tier(n),seen=new Set();return B.filter(x=>x.c==theme(n)).map(x=>[Math.abs(x.d-d)*1e10+hash(n+x.q),x]).sort((a,b)=>a[0]-b[0]).map(a=>a[1]).filter(x=>!seen.has(x.k)&&seen.add(x.k)).slice(0,30)}
+function build(n){const t=theme(n),d=tier(n),seen=new Set(),out=[];
+for(const x of mix(bankOf(n))){if(out.length>=10)break;if(!seen.has(x.k)){seen.add(x.k);out.push(x)}}
+return mix(out)}
+function play(n){g={n,q:build(n),k:0,ok:0,t:Date.now()};ask()}
+function ask(){const x=g.q[g.k],t=TH[theme(g.n)];g.o=mix([x.a,...x.w]);g.lock=false;show(`<button onclick="home()">離開本關</button><p>第 ${g.n+1} 關 ${t[0]}　${g.k+1} / 10　答對 ${g.ok}</p><progress max="10" value="${g.k}"></progress><div class="scene">${[...t[1]].length?t[1]:""}</div><div class="card"><p class="q">${esc(x.q)}</p></div>${g.o.map((o,j)=>`<button class="op" onclick="answer(${j})">${esc(o)}</button>`).join("")}<div id="fb" aria-live="polite"></div>`,g.n)}
+function answer(j){if(g.lock)return;g.lock=true;const x=g.q[g.k],ok=g.o[j]===x.a;if(ok)g.ok++;document.querySelectorAll(".op").forEach((b,i)=>{b.disabled=true;if(g.o[i]===x.a)b.className="op ok";else if(i==j)b.className="op no"});fb.innerHTML=`<p>${ok?"答對了！":"正確答案："+esc(x.a)}${x.r?"<br><small>出處："+esc(x.r)+"</small>":""}</p>${g.k+1-g.ok>=2?'<p role="alert"><b>答錯 2 題，闖關失敗！</b></p><button class="main" onclick="home()">離開關卡</button>':`<button class="main" onclick="next()">${g.k<9?"下一題":"看成績"}</button>`}`;fb.scrollIntoView({block:"end"})}
+const SC="cplfmpldflcddfssmwdwmpsfdfssml";
+function art(k){const sky={c:["#3b1f4a","#f08a4b"],p:["#7fb6e6","#fdeac0"],l:["#0b1433","#3a3f73"],f:["#8ec5e8","#ffe29a"],m:["#35548c","#f6c6a8"],d:["#4a90d9","#e8f4ff"],s:["#2a2f6b","#ffb45e"],w:["#5d7fb8","#ffd9c2"]}[k];
+const hill=(y,c)=>`<path d="M0 ${y}Q75 ${y-45} 150 ${y}T300 ${y-10}V400H0Z" fill="${c}"/>`,sun=(x,y,r,c="#fff3b0")=>`<circle cx="${x}" cy="${y}" r="${r*2}" fill="${c}" opacity=".3"/><circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`;
+let e={c:sun(150,200,45)+hill(290,"#4a2b3a")+'<path d="M145 130h10v30h22v10h-22v100h-10V170h-22v-10h22z" fill="#1c0f18"/>'+hill(350,"#24141f"),
+p:sun(235,70,26)+hill(250,"#8fbf6a")+hill(300,"#5e9a4c")+[60,110,215].map((x,i)=>`<ellipse cx="${x}" cy="${315+i*12}" rx="22" ry="15" fill="#fffaf0"/><circle cx="${x+22}" cy="${308+i*12}" r="8" fill="#3b3030"/>`).join(""),
+l:[[40,50],[100,90],[180,40],[250,110],[220,60]].map(([x,y])=>sun(x,y,2)).join("")+hill(270,"#1a2444")+'<path d="M135 400Q190 330 140 270h15Q240 330 205 400Z" fill="#c9a66b"/>'+sun(80,320,22,"#ffcc55")+'<path d="M60 340h40l-8 16H68z" fill="#8a5a2b"/>',
+f:sun(70,80,30)+hill(260,"#d9a93f")+hill(320,"#b8842a")+Array.from({length:22},(_,i)=>`<path d="M${i*14+6} 400q4-40 ${i%3*4-4}-70" stroke="#f4d675" stroke-width="3" fill="none"/><ellipse cx="${i*14+2+i%3*4}" cy="326" rx="4" ry="11" fill="#f4d675"/>`).join(""),
+m:sun(220,100,30)+'<path d="M0 330L110 130L170 240L220 170L300 310V400H0Z" fill="#4b5578"/><path d="M110 130l-22 40 22-10 20 14Z" fill="#fff"/>'+hill(350,"#2e4a3c")+'<path d="M50 90q20-20 35 0q15-20 35 0" stroke="#222" stroke-width="4" fill="none"/>',
+d:sun(150,110,50,"#fff")+'<path d="M150 130q-20-50-75-55q15 45 55 65q-10 25-40 35q45 8 65-12q30 5 45-20l20-8l-20-8q-20-10-35 8q5-45 45-65q-55 10-60 68Z" fill="#fff" stroke="#9bb8d8"/>'+hill(310,"#7aa66a")+hill(360,"#4f7d4a"),
+s:sun(150,250,55)+Array.from({length:9},(_,i)=>`<path d="M150 250L${i*40-20} 0h14z" fill="#ffe7a0" opacity=".25"/>`).join("")+hill(280,"#3d5a45")+hill(345,"#22382c"),
+w:sun(150,190,35)+'<rect y="220" width="300" height="180" fill="#2f6f8f"/>'+[240,265,295,330,370].map((y,i)=>`<path d="M${60-i*12} ${y}h${180+i*24}" stroke="#ffe3b8" stroke-width="3" stroke-dasharray="30 14" opacity=".6"/>`).join("")+[20,35,265,280].map(x=>`<path d="M${x} 400q8-60-4-110" stroke="#4d6b2f" stroke-width="4" fill="none"/>`).join("")}[k];
+return `<svg viewBox="0 0 300 400" width="100%" aria-hidden="true"><defs><linearGradient id="g${k}" x1="0" y1="0" x2="0" y2="1"><stop stop-color="${sky[0]}"/><stop offset=".75" stop-color="${sky[1]}"/></linearGradient><filter id="o${k}"><feTurbulence baseFrequency=".04" numOctaves="3"/><feDisplacementMap in="SourceGraphic" scale="5"/></filter></defs><rect width="300" height="400" fill="url(#g${k})"/><g filter="url(#o${k})">${e}</g></svg>`}
+const face=i=>{const [v,r]=REF[i];return `<div style="border:6px double #d9b25f;border-radius:14px;overflow:hidden;background:#fffaf0;color:#24203a;text-align:center">${art(SC[i])}<p style="font-size:1.15rem;line-height:1.7;padding:0 12px">${v}<br><small>${r}</small></p></div>`};
+const vi=(c,n)=>c.v??n%18;
+function next(){if(++g.k<10)return ask();const p=me(),n=g.n,score=g.ok*10,pass=g.ok>=8;let won;if(pass){const sec=Math.round((Date.now()-g.t)/1000),L=logs(p),got=new Set(L.map(c=>c.v)),all=REF.map((_,i)=>i),left=all.filter(i=>!got.has(i));
+won=mix(left.length?left:all)[0];const at=new Date().toLocaleString("zh-TW");L.push({n,v:won,at,score,sec});
+const old=p.card[n];if(!old)p.card[n]={v:won,at,score,sec,best:score};else old.best=Math.max(old.best,score);save()}
+show(`<h1>${pass?"過關！獲得經文卡":"差一點"}</h1><p>答對 ${g.ok} / 10，得分 ${score}${pass?"":"。需答對 8 題才能過關。"}</p>${pass?face(won):""}<button class="main" onclick="play(${pass?n+1:n})" ${pass&&n>=99?"hidden":""}>${pass?"下一關":"重新挑戰"}</button><button onclick="home()">離開關卡</button>`,n)}
+function logs(p){return p.log||=Object.entries(p.card).map(([n,c])=>({n:+n,v:vi(c,+n),at:c.at,score:c.score,sec:c.sec}))}
+function cards(){const L=logs(me());show(`<button onclick="home()">回首頁</button><h1>我的經文卡</h1>`+(L.map(c=>face(c.v)+`<p>第 ${c.n+1} 關　${c.at}<br>得分 ${c.score}，用時 ${c.sec} 秒</p>`).reverse().join("")||"<p>過關就會得到經文卡。</p>"))}
+db.p[db.cur]?home():login();
+</script></body></html>
