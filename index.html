@@ -14,6 +14,7 @@ button,input,textarea{font:inherit;width:100%;padding:13px 16px;margin:6px 0;bor
 button{cursor:pointer}button:active{transform:translateY(3px);box-shadow:0 1px 0 #4a3158}button.main{color:#2b1d10;background:#ffd166;border-color:#f2b93b;box-shadow:0 4px 0 #f2b93b;text-align:center}
 button:disabled{opacity:.5}button.ok{background:#1f5a45;border-color:#6fbf73;opacity:1}button.no{background:#6e2f45;border-color:#e8776d;opacity:1}
 button:focus-visible{outline:3px solid #7a4fa0}progress{width:100%;height:16px;accent-color:#ff8fb3}
+@keyframes shake{25%{transform:translateX(-9px)}75%{transform:translateX(9px)}}@media (prefers-reduced-motion:reduce){[role=alert]{animation:none!important}}
 </style></head><body><main id="app"></main>
 <script>
 // 格式：敘述|答案；類別 p人物 l地點 t事物 n數字
@@ -66,7 +67,7 @@ for(const x of mix(bankOf(n))){if(out.length>=10)break;if(!seen.has(x.k)){seen.a
 return mix(out)}
 function play(n){g={n,q:build(n),k:0,ok:0,t:Date.now()};ask()}
 function ask(){const x=g.q[g.k],t=TH[theme(g.n)];g.o=mix([x.a,...x.w]);g.lock=false;show(`<button onclick="home()">離開本關</button><p>第 ${g.n+1} 關 ${t[0]}　${g.k+1} / 10　答對 ${g.ok}</p><progress max="10" value="${g.k}"></progress><div class="scene">${[...t[1]].length?t[1]:""}</div><div class="card"><p class="q">${esc(x.q)}</p></div>${g.o.map((o,j)=>`<button class="op" onclick="answer(${j})">${esc(o)}</button>`).join("")}<div id="fb" aria-live="polite"></div>`,g.n)}
-function answer(j){if(g.lock)return;g.lock=true;const x=g.q[g.k],ok=g.o[j]===x.a;if(ok)g.ok++;document.querySelectorAll(".op").forEach((b,i)=>{b.disabled=true;if(g.o[i]===x.a)b.className="op ok";else if(i==j)b.className="op no"});fb.innerHTML=`<p>${ok?"答對了！":"正確答案："+esc(x.a)}${x.r?"<br><small>出處："+esc(x.r)+"</small>":""}</p>${g.k+1-g.ok>=2?'<p role="alert"><b>答錯 2 題，闖關失敗！</b></p><button class="main" onclick="home()">離開關卡</button>':`<button class="main" onclick="next()">${g.k<9?"下一題":"看成績"}</button>`}`;fb.scrollIntoView({block:"end"})}
+function answer(j){if(g.lock)return;g.lock=true;const x=g.q[g.k],ok=g.o[j]===x.a;if(ok)g.ok++;document.querySelectorAll(".op").forEach((b,i)=>{b.disabled=true;if(g.o[i]===x.a)b.className="op ok";else if(i==j)b.className="op no"});fb.innerHTML=`<p>${ok?"答對了！":"正確答案："+esc(x.a)}${x.r?"<br><small>出處："+esc(x.r)+"</small>":""}</p>${g.k+1-g.ok>=2?'<p role="alert"><b>答錯 2 題，闖關失敗！</b></p><button class="main" onclick="fail()">看闖關結果</button>':`<button class="main" onclick="next()">${g.k<9?"下一題":"看成績"}</button>`}`;fb.scrollIntoView({block:"end"})}
 const SC="cplfmpldflcddfssmwdwmpsfdfssml";
 const SPEC="h❤️🎁祢愛我！|d🏞️🌿跟著牧人走|n🏮👣看見路了|h📖🦉開始學習|m💪🏋️我可以的！|h🎒🛏️終於能休息|m🧭🤝交給祢|h🙏💌說給祢聽|d👑🌱先顧要緊事|m🛤️✝️跟我來！|h🤗⏳我等你|d🎈😆好開心！|n🙏💬祢在聽嗎？|h🍚🎶謝謝祢！|n🌍✨哇，好美！|n💡🏘️一起發光|m🔭🌈我相信|d🌳😌靜一靜|r🕊️☮️不用怕|r🌾🩹輕輕扶起|m🦅🪽飛起來了！|r☂️🤝我陪著你|n😢🌅天亮了！|d🍪🎁分你一半|n🎒☁️交出煩惱|h💬🌷好好說|h😄💊哈哈哈！|d🦋🌱全新的我|s⚓🪨穩穩的！|h🚪🔍敲敲看！|d🌻💛祢真好|m⛰️🆘幫幫我！|r🏠🛡️好安全|h🍯🥄嘗一嘗|h🩹💔不痛了|h🧶👶獨一無二|h🍯📖好甜喔！|d🌱🌾發芽了！|d⏰🌸花期到了|n🧸❤️不害怕了|h❤️🔋充飽電！|h🧩✨拼起來了|r🕯️🌈撐一下！|d🤲🧣給你溫暖|m🏃🚩向前衝！|m🦁🔥勇敢！|d🎁☀️是禮物！|h🚪☕請進！|h🧽📚認真做！|n🪶🛌晚安～|d🪞💖心最美|m🥾🚩出發！|n🤝🌙我不走|d🎟️♾️太棒了！|n🔦🐺找到你了|d🌉🕊️和好吧|h🍲😴明天再說|s👣🌊踏出一步|d🏕️🍉一起吃！".split("|");
 function art(k,n){const [bg,...r]=[...SPEC[n%CARDS.length]],chars=r.join(""),seg=[...new Intl.Segmenter().segment(chars)].map(x=>x.segment),[a,b]=seg,word=seg.slice(2).join(""),v=n/CARDS.length%5|0;
@@ -86,6 +87,9 @@ function next(){if(++g.k<10)return ask();const p=me(),n=g.n,score=g.ok*10,pass=g
 won=mix(fresh.length?fresh:left.length?left:all)[0];const at=new Date().toLocaleString("zh-TW");L.push({n,v:won,at,score,sec});
 const old=p.card[n];if(!old)p.card[n]={v:won,at,score,sec,best:score};else old.best=Math.max(old.best,score);save()}
 show(`<h1>${pass?"過關！獲得經文卡":"差一點"}</h1><p>答對 ${g.ok} / 10，得分 ${score}${pass?"":"。需答對 8 題才能過關。"}</p>${pass?face(won):""}<button class="main" onclick="play(${pass?n+1:n})" ${pass&&n>=99?"hidden":""}>${pass?"下一關":"重新挑戰"}</button><button onclick="home()">離開關卡</button>`,n)}
+function fail(){const m=["差一點點而已！深呼吸，再試一次。","跌倒了沒關係，小羊陪你再站起來！","每答一題都在進步，下一次一定更好！"][Math.random()*3|0];
+show(`<div role="alert" style="text-align:center;border:5px solid #ff5c7a;border-radius:28px;background:#4a1230;padding:22px 14px;box-shadow:0 0 34px #ff5c7a;animation:shake .5s 2"><div style="font-size:6rem;line-height:1.3">😢🐑</div><p style="font-size:2.6rem;font-weight:bold;color:#ff8da3;margin:6px 0">闖關失敗</p><p style="font-size:1.3rem;line-height:1.7;color:#ffe08a">${m}<br>再接再厲，加油！💪</p><p>「那等候耶和華的必從新得力」<br><small>以賽亞書 40:31</small></p></div><p style="text-align:center">第 ${g.n+1} 關　本次答對 ${g.ok} 題</p><button class="main" onclick="play(${g.n})">再挑戰一次</button><button onclick="home()">離開關卡</button>`,g.n);
+document.body.style.setProperty("--a","#3d0f24");document.body.style.setProperty("--b","#14091c")}
 function logs(p){return p.log||=Object.entries(p.card).map(([n,c])=>({n:+n,v:vi(c,+n),at:c.at,score:c.score,sec:c.sec}))}
 function cards(){const L=logs(me());show(`<button onclick="home()">回首頁</button><h1>我的經文卡</h1>`+(L.map(c=>face(c.v)+`<p>第 ${c.n+1} 關　${c.at}<br>得分 ${c.score}，用時 ${c.sec} 秒</p>`).reverse().join("")||"<p>過關就會得到經文卡。</p>"))}
 db.p[db.cur]?home():login();
