@@ -5,7 +5,7 @@
   "levelTitle": "第1關：創世七天與伊甸園",
   "isBoss": false,
   "questionCount": 10,
-  "maxMistakes": 2,
+  "maxMistakes": 3,
   "questions": [
    {
     "id": "L01_Q01",
@@ -185,7 +185,7 @@
   "levelTitle": "第2關：挪亞方舟與立約",
   "isBoss": false,
   "questionCount": 10,
-  "maxMistakes": 2,
+  "maxMistakes": 3,
   "questions": [
    {
     "id": "L02_Q01",
@@ -365,7 +365,7 @@
   "levelTitle": "第3關：亞伯拉罕的信心之旅",
   "isBoss": false,
   "questionCount": 10,
-  "maxMistakes": 2,
+  "maxMistakes": 3,
   "questions": [
    {
     "id": "L03_Q01",
@@ -545,7 +545,7 @@
   "levelTitle": "第4關：約瑟的彩衣與寬恕",
   "isBoss": false,
   "questionCount": 10,
-  "maxMistakes": 2,
+  "maxMistakes": 3,
   "questions": [
    {
     "id": "L04_Q01",
@@ -725,7 +725,7 @@
   "levelTitle": "第5關：摩西與出埃及十災",
   "isBoss": false,
   "questionCount": 10,
-  "maxMistakes": 2,
+  "maxMistakes": 3,
   "questions": [
    {
     "id": "L05_Q01",
@@ -905,7 +905,7 @@
   "levelTitle": "第6關：大衛與巨人歌利亞",
   "isBoss": false,
   "questionCount": 12,
-  "maxMistakes": 2,
+  "maxMistakes": 3,
   "questions": [
    {
     "id": "L06_Q01",
@@ -1119,7 +1119,7 @@
   "levelTitle": "第7關：所羅門的智慧判斷",
   "isBoss": false,
   "questionCount": 12,
-  "maxMistakes": 2,
+  "maxMistakes": 3,
   "questions": [
    {
     "id": "L07_Q01",
@@ -1333,7 +1333,7 @@
   "levelTitle": "第8關：但以理在獅子坑",
   "isBoss": false,
   "questionCount": 12,
-  "maxMistakes": 2,
+  "maxMistakes": 3,
   "questions": [
    {
     "id": "L08_Q01",
@@ -1547,7 +1547,7 @@
   "levelTitle": "第9關：約拿與大魚的順服功課",
   "isBoss": false,
   "questionCount": 12,
-  "maxMistakes": 2,
+  "maxMistakes": 3,
   "questions": [
    {
     "id": "L09_Q01",
@@ -1761,7 +1761,7 @@
   "levelTitle": "第10關：舊約經典人物總點名",
   "isBoss": true,
   "questionCount": 12,
-  "maxMistakes": 2,
+  "maxMistakes": 3,
   "questions": [
    {
     "id": "L10_Q01",
@@ -1975,7 +1975,7 @@
   "levelTitle": "第11關：耶穌降生與博士朝拜",
   "isBoss": false,
   "questionCount": 12,
-  "maxMistakes": 2,
+  "maxMistakes": 3,
   "questions": [
    {
     "id": "L11_Q01",
@@ -2189,7 +2189,7 @@
   "levelTitle": "第12關：耶穌的十二門徒",
   "isBoss": false,
   "questionCount": 12,
-  "maxMistakes": 2,
+  "maxMistakes": 3,
   "questions": [
    {
     "id": "L12_Q01",
@@ -2403,7 +2403,7 @@
   "levelTitle": "第13關：五餅二魚與水面行走",
   "isBoss": false,
   "questionCount": 12,
-  "maxMistakes": 2,
+  "maxMistakes": 3,
   "questions": [
    {
     "id": "L13_Q01",
@@ -2617,7 +2617,7 @@
   "levelTitle": "第14關：耶穌的醫治神蹟",
   "isBoss": false,
   "questionCount": 12,
-  "maxMistakes": 2,
+  "maxMistakes": 3,
   "questions": [
    {
     "id": "L14_Q01",
@@ -2831,7 +2831,7 @@
   "levelTitle": "第15關：十字架與復活節",
   "isBoss": false,
   "questionCount": 12,
-  "maxMistakes": 2,
+  "maxMistakes": 3,
   "questions": [
    {
     "id": "L15_Q01",
@@ -3045,7 +3045,7 @@
   "levelTitle": "第16關：約翰福音核心金句",
   "isBoss": false,
   "questionCount": 15,
-  "maxMistakes": 2,
+  "maxMistakes": 3,
   "questions": [
    {
     "id": "L16_Q01",
@@ -3310,7 +3310,7 @@
   "levelTitle": "第17關：詩篇安慰金句",
   "isBoss": false,
   "questionCount": 15,
-  "maxMistakes": 2,
+  "maxMistakes": 3,
   "questions": [
    {
     "id": "L17_Q01",
@@ -3575,7 +3575,7 @@
   "levelTitle": "第18關：聖經之最",
   "isBoss": false,
   "questionCount": 15,
-  "maxMistakes": 2,
+  "maxMistakes": 3,
   "questions": [
    {
     "id": "L18_Q01",
@@ -3840,7 +3840,7 @@
   "levelTitle": "第19關：聖經裡的動物與象徵",
   "isBoss": false,
   "questionCount": 15,
-  "maxMistakes": 2,
+  "maxMistakes": 3,
   "questions": [
    {
     "id": "L19_Q01",
@@ -4105,7 +4105,7 @@
   "levelTitle": "第20關：新舊約故事與金句大聯想",
   "isBoss": true,
   "questionCount": 15,
-  "maxMistakes": 2,
+  "maxMistakes": 3,
   "questions": [
    {
     "id": "L20_Q01",
@@ -4370,7 +4370,7 @@
   "levelTitle": "第21關：創世記家族對話",
   "isBoss": false,
   "questionCount": 15,
-  "maxMistakes": 2,
+  "maxMistakes": 3,
   "questions": [
    {
     "id": "L21_Q01",
@@ -4635,7 +4635,7 @@
   "levelTitle": "第22關：摩西與法老的交鋒",
   "isBoss": false,
   "questionCount": 15,
-  "maxMistakes": 2,
+  "maxMistakes": 3,
   "questions": [
    {
     "id": "L22_Q01",
@@ -4900,7 +4900,7 @@
   "levelTitle": "第23關：路得與拿俄米的忠誠抉擇",
   "isBoss": false,
   "questionCount": 15,
-  "maxMistakes": 2,
+  "maxMistakes": 3,
   "questions": [
    {
     "id": "L23_Q01",
@@ -5165,7 +5165,7 @@
   "levelTitle": "第24關：撒母耳與掃羅的順服功課",
   "isBoss": false,
   "questionCount": 15,
-  "maxMistakes": 2,
+  "maxMistakes": 3,
   "questions": [
    {
     "id": "L24_Q01",
@@ -5430,7 +5430,7 @@
   "levelTitle": "第25關：以利亞與迦密山對決",
   "isBoss": false,
   "questionCount": 15,
-  "maxMistakes": 2,
+  "maxMistakes": 3,
   "questions": [
    {
     "id": "L25_Q01",
@@ -5695,7 +5695,7 @@
   "levelTitle": "第26關：箴言處世智慧接龍",
   "isBoss": false,
   "questionCount": 15,
-  "maxMistakes": 2,
+  "maxMistakes": 3,
   "questions": [
    {
     "id": "L26_Q01",
@@ -5960,7 +5960,7 @@
   "levelTitle": "第27關：詩篇23篇逐句還原",
   "isBoss": false,
   "questionCount": 15,
-  "maxMistakes": 2,
+  "maxMistakes": 3,
   "questions": [
    {
     "id": "L27_Q01",
@@ -6225,7 +6225,7 @@
   "levelTitle": "第28關：登山寶訓八福接龍",
   "isBoss": false,
   "questionCount": 15,
-  "maxMistakes": 2,
+  "maxMistakes": 3,
   "questions": [
    {
     "id": "L28_Q01",
@@ -6490,7 +6490,7 @@
   "levelTitle": "第29關：主禱文逐句解析",
   "isBoss": false,
   "questionCount": 15,
-  "maxMistakes": 2,
+  "maxMistakes": 3,
   "questions": [
    {
     "id": "L29_Q01",
@@ -6755,7 +6755,7 @@
   "levelTitle": "第30關：舊約名言與金句接龍賽",
   "isBoss": true,
   "questionCount": 15,
-  "maxMistakes": 2,
+  "maxMistakes": 3,
   "questions": [
    {
     "id": "L30_Q01",
@@ -7020,7 +7020,7 @@
   "levelTitle": "第31關：耶穌與門徒的關鍵對話",
   "isBoss": false,
   "questionCount": 18,
-  "maxMistakes": 2,
+  "maxMistakes": 3,
   "questions": [
    {
     "id": "L31_Q01",
@@ -7336,7 +7336,7 @@
   "levelTitle": "第32關：耶穌與法利賽人的辯論",
   "isBoss": false,
   "questionCount": 18,
-  "maxMistakes": 2,
+  "maxMistakes": 3,
   "questions": [
    {
     "id": "L32_Q01",
@@ -7652,7 +7652,7 @@
   "levelTitle": "第33關：耶穌的「我就是」宣告",
   "isBoss": false,
   "questionCount": 18,
-  "maxMistakes": 2,
+  "maxMistakes": 3,
   "questions": [
    {
     "id": "L33_Q01",
@@ -7968,7 +7968,7 @@
   "levelTitle": "第34關：聖經裡的夫妻與同工",
   "isBoss": false,
   "questionCount": 18,
-  "maxMistakes": 2,
+  "maxMistakes": 3,
   "questions": [
    {
     "id": "L34_Q01",
@@ -8284,7 +8284,7 @@
   "levelTitle": "第35關：改名換姓與生命轉折",
   "isBoss": false,
   "questionCount": 18,
-  "maxMistakes": 2,
+  "maxMistakes": 3,
   "questions": [
    {
     "id": "L35_Q01",
@@ -8600,7 +8600,7 @@
   "levelTitle": "第36關：撒種的比喻與四種土地",
   "isBoss": false,
   "questionCount": 18,
-  "maxMistakes": 2,
+  "maxMistakes": 3,
   "questions": [
    {
     "id": "L36_Q01",
@@ -8916,7 +8916,7 @@
   "levelTitle": "第37關：浪子回頭與父親的愛",
   "isBoss": false,
   "questionCount": 18,
-  "maxMistakes": 2,
+  "maxMistakes": 3,
   "questions": [
    {
     "id": "L37_Q01",
@@ -9232,7 +9232,7 @@
   "levelTitle": "第38關：好撒瑪利亞人",
   "isBoss": false,
   "questionCount": 18,
-  "maxMistakes": 2,
+  "maxMistakes": 3,
   "questions": [
    {
     "id": "L38_Q01",
@@ -9548,7 +9548,7 @@
   "levelTitle": "第39關：愛的真諦",
   "isBoss": false,
   "questionCount": 18,
-  "maxMistakes": 2,
+  "maxMistakes": 3,
   "questions": [
    {
     "id": "L39_Q01",
@@ -9864,7 +9864,7 @@
   "levelTitle": "第40關：經文上下文情境大考驗",
   "isBoss": true,
   "questionCount": 18,
-  "maxMistakes": 2,
+  "maxMistakes": 3,
   "questions": [
    {
     "id": "L40_Q01",
@@ -10180,7 +10180,7 @@
   "levelTitle": "第41關：創世記1～3章",
   "isBoss": false,
   "questionCount": 18,
-  "maxMistakes": 2,
+  "maxMistakes": 3,
   "questions": [
    {
     "id": "L41_Q01",
@@ -10496,7 +10496,7 @@
   "levelTitle": "第42關：出埃及記20章",
   "isBoss": false,
   "questionCount": 18,
-  "maxMistakes": 2,
+  "maxMistakes": 3,
   "questions": [
    {
     "id": "L42_Q01",
@@ -10812,7 +10812,7 @@
   "levelTitle": "第43關：利未記與民數記核心章",
   "isBoss": false,
   "questionCount": 18,
-  "maxMistakes": 2,
+  "maxMistakes": 3,
   "questions": [
    {
     "id": "L43_Q01",
@@ -11128,7 +11128,7 @@
   "levelTitle": "第44關：約書亞記1章與24章",
   "isBoss": false,
   "questionCount": 18,
-  "maxMistakes": 2,
+  "maxMistakes": 3,
   "questions": [
    {
     "id": "L44_Q01",
@@ -11444,7 +11444,7 @@
   "levelTitle": "第45關：士師記的循環與寓意",
   "isBoss": false,
   "questionCount": 18,
-  "maxMistakes": 2,
+  "maxMistakes": 3,
   "questions": [
    {
     "id": "L45_Q01",
@@ -11760,7 +11760,7 @@
   "levelTitle": "第46關：詩篇1篇與51篇",
   "isBoss": false,
   "questionCount": 18,
-  "maxMistakes": 2,
+  "maxMistakes": 3,
   "questions": [
    {
     "id": "L46_Q01",
@@ -12076,7 +12076,7 @@
   "levelTitle": "第47關：傳道書3章",
   "isBoss": false,
   "questionCount": 18,
-  "maxMistakes": 2,
+  "maxMistakes": 3,
   "questions": [
    {
     "id": "L47_Q01",
@@ -12392,7 +12392,7 @@
   "levelTitle": "第48關：以賽亞書53章",
   "isBoss": false,
   "questionCount": 18,
-  "maxMistakes": 2,
+  "maxMistakes": 3,
   "questions": [
    {
     "id": "L48_Q01",
@@ -12708,7 +12708,7 @@
   "levelTitle": "第49關：但以理書3章",
   "isBoss": false,
   "questionCount": 18,
-  "maxMistakes": 2,
+  "maxMistakes": 3,
   "questions": [
    {
     "id": "L49_Q01",
@@ -13024,7 +13024,7 @@
   "levelTitle": "第50關：舊約必背章節定位賽",
   "isBoss": true,
   "questionCount": 18,
-  "maxMistakes": 2,
+  "maxMistakes": 3,
   "questions": [
    {
     "id": "L50_Q01",
@@ -13340,7 +13340,7 @@
   "levelTitle": "第51關：馬太福音5～7章",
   "isBoss": false,
   "questionCount": 20,
-  "maxMistakes": 2,
+  "maxMistakes": 3,
   "questions": [
    {
     "id": "L51_Q01",
@@ -13690,7 +13690,7 @@
   "levelTitle": "第52關：馬太福音13章",
   "isBoss": false,
   "questionCount": 20,
-  "maxMistakes": 2,
+  "maxMistakes": 3,
   "questions": [
    {
     "id": "L52_Q01",
@@ -14040,7 +14040,7 @@
   "levelTitle": "第53關：路加福音15章",
   "isBoss": false,
   "questionCount": 20,
-  "maxMistakes": 2,
+  "maxMistakes": 3,
   "questions": [
    {
     "id": "L53_Q01",
@@ -14390,7 +14390,7 @@
   "levelTitle": "第54關：約翰福音3章",
   "isBoss": false,
   "questionCount": 20,
-  "maxMistakes": 2,
+  "maxMistakes": 3,
   "questions": [
    {
     "id": "L54_Q01",
@@ -14740,7 +14740,7 @@
   "levelTitle": "第55關：約翰福音15章",
   "isBoss": false,
   "questionCount": 20,
-  "maxMistakes": 2,
+  "maxMistakes": 3,
   "questions": [
    {
     "id": "L55_Q01",
@@ -15090,7 +15090,7 @@
   "levelTitle": "第56關：使徒行傳2章",
   "isBoss": false,
   "questionCount": 20,
-  "maxMistakes": 2,
+  "maxMistakes": 3,
   "questions": [
    {
     "id": "L56_Q01",
@@ -15440,7 +15440,7 @@
   "levelTitle": "第57關：使徒行傳9章",
   "isBoss": false,
   "questionCount": 20,
-  "maxMistakes": 2,
+  "maxMistakes": 3,
   "questions": [
    {
     "id": "L57_Q01",
@@ -15790,7 +15790,7 @@
   "levelTitle": "第58關：羅馬書8章",
   "isBoss": false,
   "questionCount": 20,
-  "maxMistakes": 2,
+  "maxMistakes": 3,
   "questions": [
    {
     "id": "L58_Q01",
@@ -16140,7 +16140,7 @@
   "levelTitle": "第59關：哥林多前書15章",
   "isBoss": false,
   "questionCount": 20,
-  "maxMistakes": 2,
+  "maxMistakes": 3,
   "questions": [
    {
     "id": "L59_Q01",
@@ -16490,7 +16490,7 @@
   "levelTitle": "第60關：新約經典章節對對碰",
   "isBoss": true,
   "questionCount": 20,
-  "maxMistakes": 2,
+  "maxMistakes": 3,
   "questions": [
    {
     "id": "L60_Q01",
@@ -16840,7 +16840,7 @@
   "levelTitle": "第61關：以弗所書6章",
   "isBoss": false,
   "questionCount": 20,
-  "maxMistakes": 2,
+  "maxMistakes": 3,
   "questions": [
    {
     "id": "L61_Q01",
@@ -17190,7 +17190,7 @@
   "levelTitle": "第62關：腓立比書2章",
   "isBoss": false,
   "questionCount": 20,
-  "maxMistakes": 2,
+  "maxMistakes": 3,
   "questions": [
    {
     "id": "L62_Q01",
@@ -17540,7 +17540,7 @@
   "levelTitle": "第63關：希伯來書11章",
   "isBoss": false,
   "questionCount": 20,
-  "maxMistakes": 2,
+  "maxMistakes": 3,
   "questions": [
    {
     "id": "L63_Q01",
@@ -17890,7 +17890,7 @@
   "levelTitle": "第64關：啟示錄21～22章",
   "isBoss": false,
   "questionCount": 20,
-  "maxMistakes": 2,
+  "maxMistakes": 3,
   "questions": [
    {
     "id": "L64_Q01",
@@ -18240,7 +18240,7 @@
   "levelTitle": "第65關：事件、寓意與章節三方連線",
   "isBoss": false,
   "questionCount": 20,
-  "maxMistakes": 2,
+  "maxMistakes": 3,
   "questions": [
    {
     "id": "L65_Q01",
@@ -18590,7 +18590,7 @@
   "levelTitle": "第66關：亞伯拉罕的信心成長弧線",
   "isBoss": false,
   "questionCount": 20,
-  "maxMistakes": 2,
+  "maxMistakes": 3,
   "questions": [
    {
     "id": "L66_Q01",
@@ -18940,7 +18940,7 @@
   "levelTitle": "第67關：雅各從抓取到祝福的蛻變",
   "isBoss": false,
   "questionCount": 20,
-  "maxMistakes": 2,
+  "maxMistakes": 3,
   "questions": [
    {
     "id": "L67_Q01",
@@ -19290,7 +19290,7 @@
   "levelTitle": "第68關：大衛的興起、跌倒與悔改",
   "isBoss": false,
   "questionCount": 20,
-  "maxMistakes": 2,
+  "maxMistakes": 3,
   "questions": [
    {
     "id": "L68_Q01",
@@ -19640,7 +19640,7 @@
   "levelTitle": "第69關：彼得的不認主與復興",
   "isBoss": false,
   "questionCount": 20,
-  "maxMistakes": 2,
+  "maxMistakes": 3,
   "questions": [
    {
     "id": "L69_Q01",
@@ -19990,7 +19990,7 @@
   "levelTitle": "第70關：聖經人物生命弧線大考驗",
   "isBoss": true,
   "questionCount": 20,
-  "maxMistakes": 2,
+  "maxMistakes": 3,
   "questions": [
    {
     "id": "L70_Q01",
@@ -20340,7 +20340,7 @@
   "levelTitle": "第71關：摩西五經架構與章節順序",
   "isBoss": false,
   "questionCount": 20,
-  "maxMistakes": 2,
+  "maxMistakes": 3,
   "questions": [
    {
     "id": "L71_Q01",
@@ -20690,7 +20690,7 @@
   "levelTitle": "第72關：歷史書：王國分裂與被擄",
   "isBoss": false,
   "questionCount": 20,
-  "maxMistakes": 2,
+  "maxMistakes": 3,
   "questions": [
    {
     "id": "L72_Q01",
@@ -21040,7 +21040,7 @@
   "levelTitle": "第73關：大小先知書核心信息",
   "isBoss": false,
   "questionCount": 20,
-  "maxMistakes": 2,
+  "maxMistakes": 3,
   "questions": [
    {
     "id": "L73_Q01",
@@ -21390,7 +21390,7 @@
   "levelTitle": "第74關：智慧書：約伯記的苦難神學",
   "isBoss": false,
   "questionCount": 20,
-  "maxMistakes": 2,
+  "maxMistakes": 3,
   "questions": [
    {
     "id": "L74_Q01",
@@ -21740,7 +21740,7 @@
   "levelTitle": "第75關：舊約全卷架構與反向篩選",
   "isBoss": false,
   "questionCount": 20,
-  "maxMistakes": 2,
+  "maxMistakes": 3,
   "questions": [
    {
     "id": "L75_Q01",
@@ -22090,7 +22090,7 @@
   "levelTitle": "第76關：四福音書寫作視角比較",
   "isBoss": false,
   "questionCount": 25,
-  "maxMistakes": 2,
+  "maxMistakes": 3,
   "questions": [
    {
     "id": "L76_Q01",
@@ -22525,7 +22525,7 @@
   "levelTitle": "第77關：四福音獨有事件與比喻",
   "isBoss": false,
   "questionCount": 25,
-  "maxMistakes": 2,
+  "maxMistakes": 3,
   "questions": [
    {
     "id": "L77_Q01",
@@ -22960,7 +22960,7 @@
   "levelTitle": "第78關：保羅第一、二次宣教路線",
   "isBoss": false,
   "questionCount": 25,
-  "maxMistakes": 2,
+  "maxMistakes": 3,
   "questions": [
    {
     "id": "L78_Q01",
@@ -23395,7 +23395,7 @@
   "levelTitle": "第79關：保羅第三次宣教與羅馬監獄",
   "isBoss": false,
   "questionCount": 25,
-  "maxMistakes": 2,
+  "maxMistakes": 3,
   "questions": [
    {
     "id": "L79_Q01",
@@ -23830,7 +23830,7 @@
   "levelTitle": "第80關：新約歷史與福音書脈絡",
   "isBoss": true,
   "questionCount": 25,
-  "maxMistakes": 2,
+  "maxMistakes": 3,
   "questions": [
    {
     "id": "L80_Q01",
@@ -24265,7 +24265,7 @@
   "levelTitle": "第81關：羅馬書與加拉太書",
   "isBoss": false,
   "questionCount": 25,
-  "maxMistakes": 2,
+  "maxMistakes": 3,
   "questions": [
    {
     "id": "L81_Q01",
@@ -24700,7 +24700,7 @@
   "levelTitle": "第82關：監獄書信主旨",
   "isBoss": false,
   "questionCount": 25,
-  "maxMistakes": 2,
+  "maxMistakes": 3,
   "questions": [
    {
     "id": "L82_Q01",
@@ -25135,7 +25135,7 @@
   "levelTitle": "第83關：教牧書信教導",
   "isBoss": false,
   "questionCount": 25,
-  "maxMistakes": 2,
+  "maxMistakes": 3,
   "questions": [
    {
     "id": "L83_Q01",
@@ -25570,7 +25570,7 @@
   "levelTitle": "第84關：一般書信",
   "isBoss": false,
   "questionCount": 25,
-  "maxMistakes": 2,
+  "maxMistakes": 3,
   "questions": [
    {
     "id": "L84_Q01",
@@ -26005,7 +26005,7 @@
   "levelTitle": "第85關：新約書信章節順序大挑戰",
   "isBoss": false,
   "questionCount": 25,
-  "maxMistakes": 2,
+  "maxMistakes": 3,
   "questions": [
    {
     "id": "L85_Q01",
@@ -26440,7 +26440,7 @@
   "levelTitle": "第86關：舊約中的基督預表",
   "isBoss": false,
   "questionCount": 25,
-  "maxMistakes": 2,
+  "maxMistakes": 3,
   "questions": [
    {
     "id": "L86_Q01",
@@ -26875,7 +26875,7 @@
   "levelTitle": "第87關：受試探時引用的舊約經文",
   "isBoss": false,
   "questionCount": 25,
-  "maxMistakes": 2,
+  "maxMistakes": 3,
   "questions": [
    {
     "id": "L87_Q01",
@@ -27310,7 +27310,7 @@
   "levelTitle": "第88關：新約如何引用詩篇與先知書",
   "isBoss": false,
   "questionCount": 25,
-  "maxMistakes": 2,
+  "maxMistakes": 3,
   "questions": [
    {
     "id": "L88_Q01",
@@ -27745,7 +27745,7 @@
   "levelTitle": "第89關：舊約律法與新約恩典",
   "isBoss": false,
   "questionCount": 25,
-  "maxMistakes": 2,
+  "maxMistakes": 3,
   "questions": [
    {
     "id": "L89_Q01",
@@ -28180,7 +28180,7 @@
   "levelTitle": "第90關：新舊約跨卷呼應大追蹤",
   "isBoss": true,
   "questionCount": 25,
-  "maxMistakes": 2,
+  "maxMistakes": 3,
   "questions": [
    {
     "id": "L90_Q01",
@@ -28615,7 +28615,7 @@
   "levelTitle": "第91關：以利亞 vs. 以利沙",
   "isBoss": false,
   "questionCount": 25,
-  "maxMistakes": 2,
+  "maxMistakes": 3,
   "questions": [
    {
     "id": "L91_Q01",
@@ -29050,7 +29050,7 @@
   "levelTitle": "第92關：容易搞混的同名人物",
   "isBoss": false,
   "questionCount": 25,
-  "maxMistakes": 2,
+  "maxMistakes": 3,
   "questions": [
    {
     "id": "L92_Q01",
@@ -29485,7 +29485,7 @@
   "levelTitle": "第93關：聖經地理：高山與曠野",
   "isBoss": false,
   "questionCount": 25,
-  "maxMistakes": 2,
+  "maxMistakes": 3,
   "questions": [
    {
     "id": "L93_Q01",
@@ -29920,7 +29920,7 @@
   "levelTitle": "第94關：聖經數字密碼",
   "isBoss": false,
   "questionCount": 25,
-  "maxMistakes": 2,
+  "maxMistakes": 3,
   "questions": [
    {
     "id": "L94_Q01",
@@ -30355,7 +30355,7 @@
   "levelTitle": "第95關：易混淆事件與人物",
   "isBoss": false,
   "questionCount": 25,
-  "maxMistakes": 2,
+  "maxMistakes": 3,
   "questions": [
    {
     "id": "L95_Q01",
@@ -30790,7 +30790,7 @@
   "levelTitle": "第96關：易混淆金句大對決",
   "isBoss": false,
   "questionCount": 25,
-  "maxMistakes": 2,
+  "maxMistakes": 3,
   "questions": [
    {
     "id": "L96_Q01",
@@ -31225,7 +31225,7 @@
   "levelTitle": "第97關：啟示錄七教會",
   "isBoss": false,
   "questionCount": 25,
-  "maxMistakes": 2,
+  "maxMistakes": 3,
   "questions": [
    {
     "id": "L97_Q01",
@@ -31660,7 +31660,7 @@
   "levelTitle": "第98關：聖經裡的禱告神學",
   "isBoss": false,
   "questionCount": 25,
-  "maxMistakes": 2,
+  "maxMistakes": 3,
   "questions": [
    {
     "id": "L98_Q01",
@@ -32095,7 +32095,7 @@
   "levelTitle": "第99關：救恩歷史全時間軸",
   "isBoss": false,
   "questionCount": 25,
-  "maxMistakes": 2,
+  "maxMistakes": 3,
   "questions": [
    {
     "id": "L99_Q01",
@@ -32530,7 +32530,7 @@
   "levelTitle": "第100關：全聖經大師賽",
   "isBoss": true,
   "questionCount": 25,
-  "maxMistakes": 2,
+  "maxMistakes": 3,
   "questions": [
    {
     "id": "L100_Q01",

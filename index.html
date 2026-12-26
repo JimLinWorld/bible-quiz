@@ -67,6 +67,21 @@ html{font-size:18px}:root[data-fs="big"]{font-size:21px}:root[data-fs="xl"]{font
 .col .vrow .h,.col .vrow .t{font-size:min(.85rem,19px)}:root[data-fs="big"] .vrow .t,:root[data-fs="xl"] .vrow .t{-webkit-line-clamp:1}
 .col.win+.row button{font-size:min(.95rem,18px);white-space:normal}.col.win+.row p{margin:0}
 .bad h2{font-size:min(1.7rem,6.8vw)}.grp small{white-space:nowrap}:root[data-fs="xl"] .grp small{display:block;margin:0}.grid button{font-size:min(1.05rem,22px)}.grid button span{white-space:nowrap}:root[data-fs="xl"] .grid button.boss span{font-size:.85em}
+.hd2{display:flex;align-items:center;gap:8px}.hd2 button{width:auto;margin:0;padding:4px 10px;font-size:.85rem;border-width:2px;border-radius:10px;white-space:nowrap}.hd2 b{flex:1;text-align:center;font-size:1.15rem;color:var(--title);font-family:"Songti TC","Noto Serif TC","Noto Serif CJK TC",serif}
+.bx{border:1px solid var(--accent);border-radius:10px;background:var(--qcard);padding:8px 12px;margin:8px 0}.bx p{margin:2px 0}.mu{color:var(--text-muted);font-size:.8rem}.big{display:block;font-size:1.15rem;font-weight:700;font-family:"Songti TC","Noto Serif TC","Noto Serif CJK TC",serif}
+button.bx.today{display:block;text-align:center}button.bx.today span{display:block}
+.bar{height:8px;border-radius:4px;background:color-mix(in srgb,var(--text-muted) 30%,transparent);margin:6px 0 2px;overflow:hidden}.bar i{display:block;height:100%;background:var(--accent)}
+.mn{display:flex;align-items:center;justify-content:space-between}.mn button{width:44px;margin:0;padding:4px;text-align:center;border-width:2px;border-radius:10px}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:6px 0;text-align:center}.cal s{text-decoration:none;font-size:min(.75rem,16px);color:var(--text-muted)}
+.cal button{height:44px;margin:0;padding:0;border-radius:8px;border:2px solid transparent;box-shadow:none;font-size:min(.85rem,18px);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1;text-align:center}.cal small{font-size:min(.65rem,12px);white-space:nowrap}
+.cal button.d{background:var(--ok-bg);border-color:var(--ok-line)}.cal button.m{background:var(--no-bg)}.cal button.t{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}.cal button.f{opacity:.65}.cal button.x{opacity:.3}
+.lg{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 14px;font-size:min(.75rem,16px);color:var(--text-muted)}
+textarea.nt{display:block;height:150px;resize:none;border-radius:12px;font-size:.95rem;line-height:1.6;background:var(--deep)}
+.ch,.chs{display:flex;gap:6px;margin:4px 0}.chs{flex-wrap:wrap}.ch button,.chs button{flex:1;min-width:0;margin:0;text-align:center;border-width:2px;border-radius:12px;padding:6px 2px;font-size:min(.9rem,19px)}.chs button{flex:1 0 28%;white-space:nowrap}.ch button.on,.chs button.on{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent);font-weight:700}
+h3.l{margin:8px 0 2px;font-size:.9rem}.stp{display:flex;align-items:center;gap:8px}.stp b{flex:1;text-align:center}.stp button{width:56px;margin:0;text-align:center;border-radius:12px}
+input[type=date]{color-scheme:inherit}.sel2{display:flex;align-items:center;gap:6px;margin:4px 0}.sel2 select{font:inherit;font-size:min(.95rem,19px);flex:1;min-width:0;padding:8px;border-radius:12px;border:2px solid var(--border);background:var(--btn);color:var(--text-main)}
+.dlg{position:fixed;inset:0;z-index:20;background:#000b;display:flex;overflow-y:auto;padding:18px}.dlg>div{margin:auto;width:100%;max-width:400px;background:var(--bg-card);color:var(--text-main);border:2px solid var(--accent);border-radius:18px;padding:14px}.dlg button{text-align:center}
+#app button.wide{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:2px 10px;text-align:center;border:1px solid var(--accent);border-radius:10px;margin:0 0 8px;padding:8px}.wide small{font-size:.75rem;color:var(--text-muted)}
 </style></head><body><main id="app"></main>
 <script src="levels.js"></script>
 <script src="cards.js"></script>
@@ -227,18 +242,18 @@ const LEVELS=window.LEVELDATA;
 const QA=LEVELS.flatMap(l=>l.questions),cleared=(p,a,b)=>{for(let k=a;k<b;k++)if(!p.card[k])return false;return true},open_=(p,i)=>!!LEVELS[i]?.questions.length&&(!!p.card[i]||cleared(p,0,i-i%10)),nextOpen=(p,n)=>{const f=a=>{for(let i=a;i<LEVELS.length;i++)if(!p.card[i]&&open_(p,i))return i};return f(n+1)??f(0)};
 function home(pg){const p=me(),d=done(p),nx=nextOpen(p,-1);page=typeof pg=="number"?pg:(nx??0)/10|0;const s=page*10,got=LEVELS.slice(s,s+10).filter((l,j)=>p.card[s+j]).length,lock=!cleared(p,0,s);show(`<div class="plate"><button class="gear" onclick="openSettings()" aria-label="設定" aria-haspopup="dialog">⚙</button><span class="dec" style="left:9px;top:9px">✦</span><span class="dec" style="left:9px;bottom:9px">✦</span><span class="dec" style="right:9px;bottom:9px">✦</span><small class="tag">挑戰者</small><h1 class="nm2">${esc(db.cur)}</h1><p class="st"><span>已過 <b>${d}</b> / 100 關</span><i aria-hidden="true">✦</i><span role="img" aria-label="星星 ${starSum(p)}">★ <b>${starSum(p)}</b></span></p></div>${nx!=null?`<button class="main go" onclick="play(${nx})">${d?"繼續":"開始"}挑戰　第 ${nx+1} 關</button>`:`<p class="alldone">🎉 100 關全部過關！</p>`}<div class="grp"><button ${page?"":"disabled"} onclick="home(${page-1})" aria-label="前 10 關">◀</button><p><b>第 ${s+1}–${s+10} 關</b><small>${lock?"🔒 尚未解鎖":`本組 ${got} / 10`}</small></p><button ${page<9?"":"disabled"} onclick="home(${page+1})" aria-label="後 10 關">▶</button></div><div class="grid">${LEVELS.slice(s,s+10).map((l,j)=>{const i=s+j,c=p.card[i];return `<button class="${l.isBoss?"boss":""}${c?" passed":""}" ${open_(p,i)?"":"disabled"} onclick="play(${i})" aria-label="第 ${i+1} 關 ${l.levelTitle}${c?.stars?`，${c.stars} 顆星`:""}"><span>${l.isBoss?"👑":""}${i+1}</span>${c?.stars?`<small>${"★".repeat(c.stars)}</small>`:""}</button>`}).join("")}</div><p class="hint">${lock?`完成前 ${s} 關，即可解鎖本組。`:"本組 10 關全部過關，解鎖下 10 關。👑 為魔王關。"}</p><div class="tiles"><button onclick="vopen()"><span aria-hidden="true">📖</span>金句管理<b>${(p.fav||[]).length}</b></button><button onclick="openList()"><span aria-hidden="true">🃏</span>經文卡管理<b>${logs(p).length}</b></button></div>`)}
 function play(n){g={n,q:mix(LEVELS[n].questions).slice(0,10),k:0,ok:0,bad:[],t:Date.now()};ask()}
-const hud=()=>`<div class="seg" role="img" aria-label="第 ${g.k+1} 題，共 ${g.q.length} 題">${g.q.map((q,i)=>`<i class="${i<g.k?"done":i===g.k?"now":""}"></i>`).join("")}</div><span class="num">${g.k+1} / ${g.q.length}</span><span class="hearts" role="img" aria-label="剩 ${2-g.bad.length} 顆愛心">${"❤️".repeat(2-g.bad.length)}${"💔".repeat(g.bad.length)}</span>`;
+const hud=()=>`<div class="seg" role="img" aria-label="第 ${g.k+1} 題，共 ${g.q.length} 題">${g.q.map((q,i)=>`<i class="${i<g.k?"done":i===g.k?"now":""}"></i>`).join("")}</div><span class="num">${g.k+1} / ${g.q.length}</span><span class="hearts" role="img" aria-label="剩 ${3-g.bad.length} 顆愛心">${"❤️".repeat(3-g.bad.length)}${"💔".repeat(g.bad.length)}</span>`;
 function ask(){app.classList.remove("hurt");const x=g.q[g.k];g.lock=false;g.o=mix(x.options);show(`<div class="qbar"><button class="back" onclick="home()" aria-label="離開本關">‹ 離開</button><div id="top">${hud()}</div></div><p class="lv">${LEVELS[g.n].levelTitle}</p><div class="card"><p class="q">${x.question}</p></div><div id="ops">${g.o.map((o,j)=>`<button class="op" onclick="answer(${j})">${o}</button>`).join("")}</div>`,g.n)}
-const box=(c,t,v)=>`<div class="card" style="background:${c};text-align:left"><b>${t}</b>　${v}</div>`;
+const box=(c,t,v)=>!v?"":`<div class="card" style="background:${c};text-align:left"><b>${t}</b>　${v}</div>`;
 const detail=x=>box("var(--box1)","出處",x.reference)+box("var(--box2)","經文",x.fullVerse)+box("var(--box3)","事件背景",x.eventSummary)+box("var(--box4)","屬靈寓意",x.moralLesson);
-function answer(j){if(g.lock)return;g.lock=true;const x=g.q[g.k],a=x.options[x.answerIndex],ok=g.o[j]===a;ok?g.ok++:g.bad.push(x);const over=g.bad.length>=2;if(!ok){app.classList.add("hurt")}document.getElementById("top").innerHTML=hud();document.getElementById("ops").innerHTML=`${ok?`<p role="status"><b>✅ 答對了！</b><br>正解：${a}</p>`:`<div class="bad" role="alert"><h2>${over?"❌ 第 2 次答錯":"❌ 答錯了！剩 1 顆愛心"}</h2><p>✖ 你選的：<s>${g.o[j]}</s></p><p class="yes">✔ 正確答案：<b>${a}</b></p></div>`}${detail(x)}<button onclick="fav('${x.id}',this)">${(me().fav||[]).includes(x.id)?"★ 已收藏":"☆ 收藏金句"}</button><button class="main" onclick="${over?"fail()":"next()"}">${over?"查看結果":g.k<g.q.length-1?"下一題":"看成績"}</button>`}
+function answer(j){if(g.lock)return;g.lock=true;const x=g.q[g.k],a=x.options[x.answerIndex],ok=g.o[j]===a;ok?g.ok++:g.bad.push(x);const over=g.bad.length>=3;if(!ok){app.classList.add("hurt")}document.getElementById("top").innerHTML=hud();document.getElementById("ops").innerHTML=`${ok?`<p role="status"><b>✅ 答對了！</b><br>正解：${a}</p>`:`<div class="bad" role="alert"><h2>${over?"❌ 第 3 次答錯":`❌ 答錯了！剩 ${3-g.bad.length} 顆愛心`}</h2><p>✖ 你選的：<s>${g.o[j]}</s></p><p class="yes">✔ 正確答案：<b>${a}</b></p></div>`}${detail(x)}<button onclick="fav('${x.id}',this)">${(me().fav||[]).includes(x.id)?"★ 已收藏":"☆ 收藏金句"}</button><button class="main" onclick="${over?"fail()":"next()"}">${over?"查看結果":g.k<g.q.length-1?"下一題":"看成績"}</button>`}
 function fav(id,b){const p=me();p.fav||=[];if(!p.fav.includes(id))p.fav.push(id);vmeta(id).at=new Date().toLocaleDateString("zh-TW");save();b.textContent="★ 已收藏"}
-function next(){if(++g.k<g.q.length)return ask();const p=me(),n=g.n,stars=g.bad.length?2:3,score=g.ok*10,sec=Math.round((Date.now()-g.t)/1000),at=new Date().toLocaleString("zh-TW"),L=logs(p),got=new Set(L.map(c=>c.v)),left=[...CARDDATA.keys()].filter(i=>![...got].some(v=>v%CARDDATA.length===i)),v=mix(left.length?left:[...CARDDATA.keys()])[0];L.push({n,v,at,score,sec});p.card[n]={v,at,score,sec,stars:Math.max(stars,p.card[n]?.stars||0)};save();show(`<h1>過關！<span role="img" aria-label="${stars} 顆星">${Array.from({length:stars},(_,i)=>`<b class="sp" style="animation-delay:${.7+i*.35}s">★</b>`).join("")}</span></h1><p>答對 ${g.ok} / ${g.q.length}，獲得經文卡</p><div class="col win">${face(v)}${noteBtn(L.length-1)}</div><div class="row">${cleared(p,n-n%10,n-n%10+10)&&n<99?`<p role="status">🎉 本組 10 關全部過關！</p>`:""}${nextOpen(p,n)!=null?`<button class="main" onclick="play(${nextOpen(p,n)})">下一關（第 ${nextOpen(p,n)+1} 關）</button>`:""}<button onclick="home()">離開關卡</button></div>`,n)}
+function next(){if(++g.k<g.q.length)return ask();const p=me(),n=g.n,stars=3-g.bad.length,score=g.ok*10,sec=Math.round((Date.now()-g.t)/1000),at=new Date().toLocaleString("zh-TW"),L=logs(p),got=new Set(L.map(c=>c.v)),left=[...CARDDATA.keys()].filter(i=>![...got].some(v=>v%CARDDATA.length===i)),v=mix(left.length?left:[...CARDDATA.keys()])[0];L.push({n,v,at,score,sec});p.card[n]={v,at,score,sec,stars:Math.max(stars,p.card[n]?.stars||0)};save();show(`<h1>過關！<span role="img" aria-label="${stars} 顆星">${Array.from({length:stars},(_,i)=>`<b class="sp" style="animation-delay:${.7+i*.35}s">★</b>`).join("")}</span></h1><p>答對 ${g.ok} / ${g.q.length}，獲得經文卡</p><div class="col win">${face(v)}${noteBtn(L.length-1)}</div><div class="row">${cleared(p,n-n%10,n-n%10+10)&&n<99?`<p role="status">🎉 本組 10 關全部過關！</p>`:""}${nextOpen(p,n)!=null?`<button class="main" onclick="play(${nextOpen(p,n)})">下一關（第 ${nextOpen(p,n)+1} 關）</button>`:""}<button onclick="home()">離開關卡</button></div>`,n)}
 function fail(){show(`<div role="alert" style="text-align:center;border:5px solid #ff5c7a;border-radius:28px;background:var(--bad-bg);padding:18px;box-shadow:0 0 34px #ff5c7a"><div style="font-size:4rem">💔</div><p style="font-size:2rem;color:var(--bad-head)"><b>闖關失敗</b></p><p>Game Over<br>別灰心，看看錯題經文，再接再厲！</p></div><button class="main" onclick="play(${g.n})">重新挑戰本關</button><button onclick="review(0)">檢視錯題經文</button><button onclick="home()">離開關卡</button>`,g.n)}
 function review(i){show(`<p>錯題 ${i+1} / ${g.bad.length}：${g.bad[i].question}</p>${detail(g.bad[i])}<div class="row"><button onclick="review(${(i+1)%g.bad.length})">下一則</button><button class="main" onclick="fail()">返回</button></div>`)}
 let vpick=false,vset=new Set(),vpg=0,vi_=0;
 const vmeta=id=>((me().fm||={})[id]||={});
-const vlist=()=>{const M=new Map(QA.map(x=>[x.id,x])),L=(me().fav||[]).filter(id=>M.has(id)).map(id=>({id,x:M.get(id),m:vmeta(id)})),s=db.vsort||"new";if(s!=="old")L.reverse();if(s==="love")L.sort((a,b)=>(b.m.love||0)-(a.m.love||0));return L};
+const vlist=()=>{const M=new Map([...QA,...Object.values(me().rq||{})].map(x=>[x.id,x])),L=(me().fav||[]).filter(id=>M.has(id)).map(id=>({id,x:M.get(id),m:vmeta(id)})),s=db.vsort||"new";if(s!=="old")L.reverse();if(s==="love")L.sort((a,b)=>(b.m.love||0)-(a.m.love||0));return L};
 const vsortRow=list=>`<div class="row">${[["new","最新收藏"],["old","最早收藏"],["love","最喜愛"]].map(([k,t])=>{const on=(db.vsort||"new")===k;return `<button class="${on?"sel":""}" aria-pressed="${on}" onclick="vsort('${k}',${list})">${t}</button>`}).join("")}</div>`;
 function vsort(s,list){db.vsort=s;save();list?vmanage(0):favs(0)}
 function vopen(){vmode(false,0)}
@@ -246,7 +261,7 @@ function vmode(on,pg){vpick=on;vset=new Set();vmanage(pg)}
 function vmanage(pg,ask){const L=vlist(),N=Math.max(1,Math.ceil(L.length/5));vpg=Math.max(0,Math.min(pg??vpg,N-1));const s=vpg*5,noted=[...vset].some(id=>vmeta(id).note);show(`<div class="col mg"><p class="ttl">金句收藏管理（${L.length} 則）</p>`+(L.length?`${vsortRow(true)}<div class="vl">${L.slice(s,s+5).map((v,j)=>{const on=vset.has(v.id);return `<button class="vrow${on?" on":""}" ${vpick?`aria-pressed="${on}"`:""} onclick="vtap(${s+j})"><span class="h">${on?"✓ ":""}<b>${v.x.reference}</b><em>${"♥".repeat(v.m.love||0)}${v.m.note?" 📝":""}</em></span><span class="t">${v.x.fullVerse}</span></button>`}).join("")}</div><div class="row"><button ${vpg?"":"disabled"} onclick="vmanage(${vpg-1})">◀</button><span class="pg">第 ${vpg+1} / ${N} 頁</span><button ${vpg<N-1?"":"disabled"} onclick="vmanage(${vpg+1})">▶</button></div>`+(ask?`<div class="row ask"><span>刪除 ${vset.size} 則${noted?"（含感想）":""}？</span><button class="danger" onclick="vdelPicked()">確定刪除</button><button onclick="vmanage()">取消</button></div>`:vpick?`<div class="row"><button onclick="vpickPage()">${L.slice(s,s+5).every(v=>vset.has(v.id))?"全不選":"全選"}</button><button class="danger" ${vset.size?"":"disabled"} onclick="vmanage(vpg,1)">刪除（${vset.size}）</button><button onclick="vmode(false)">離開</button></div>`:`<div class="row"><button onclick="vmode(true)">選取刪除</button><button onclick="home()">回首頁</button></div>`):`<p>還沒有收藏的金句。答題後按「☆ 收藏金句」即可加入。</p><button onclick="home()">回首頁</button>`)+"</div>")}
 function vtap(i){if(!vpick)return favs(i);const id=vlist()[i].id;vset.has(id)?vset.delete(id):vset.add(id);vmanage()}
 function vpickPage(){const L=vlist().slice(vpg*5,vpg*5+5),all=L.every(v=>vset.has(v.id));L.forEach(v=>all?vset.delete(v.id):vset.add(v.id));vmanage()}
-function vremove(id){const p=me();p.fav=p.fav.filter(x=>x!==id);if(p.fm)delete p.fm[id]}
+function vremove(id){const p=me();if(p.rq)delete p.rq[id];p.fav=p.fav.filter(x=>x!==id);if(p.fm)delete p.fm[id]}
 function vdelPicked(){vset.forEach(vremove);save();vmode(false)}
 function vdel(){vremove(vlist()[vi_].id);save();favs(vi_)}
 function vlove(n){const v=vlist()[vi_];v.m.love=v.m.love===n?0:n;save();favs(vlist().findIndex(y=>y.id===v.id))}
@@ -281,5 +296,186 @@ function setFs(f){if(!CARD_SCALE[f])f="std";document.documentElement.dataset.fs=
 // 經文卡：依字級放大，文字底端超過卡寬 86% 時逐步縮回
 function fitCards(){document.querySelectorAll(".wc").forEach(w=>{const t=w.querySelector(".tx"),W=w.clientWidth;if(!t||!W)return;let k=CARD_SCALE[document.documentElement.dataset.fs]||1.08;const bad=()=>{const a=t.firstElementChild.getBoundingClientRect(),z=t.lastElementChild.getBoundingClientRect(),r=w.getBoundingClientRect(),s=r.width/W||1;return (z.bottom-r.top)/s>W*.87||(a.top-r.top)/s<W*.11};w.style.setProperty("--wcs",k);while(k>.8&&bad())w.style.setProperty("--wcs",k=+(k-.03).toFixed(2))})}
 new MutationObserver(fitCards).observe(app,{childList:true});addEventListener("resize",fitCards);document.fonts&&document.fonts.ready.then(fitCards);
+/* 讀經進度 */
+const RSCOPE={all:["全本",0,66],ot:["舊約",0,39],nt:["新約",39,66]};
+const rChapters=s=>{const [,a,z]=RSCOPE[s],o=[];for(let b=a;b<z;b++)for(let c=1;c<=+CH[b];c++)o.push([b,c]);return o};
+const pad=n=>String(n).padStart(2,"0");
+const ymd=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const dnum=s=>{const [y,m,d]=s.split("-").map(Number);return Math.round(Date.UTC(y,m-1,d)/864e5)};
+const dstr=n=>new Date(n*864e5).toISOString().slice(0,10);
+const today=()=>dnum(ymd(new Date()));
+const unit=b=>b===18?"篇":"章";
+function rLabel(list){const g=[];for(const [b,c] of list){const l=g[g.length-1];if(l&&l.b===b&&c===l.z+1)l.z=c;else g.push({b,a:c,z:c})}return g.map(x=>`${BK[x.b]} ${x.a}${x.z>x.a?"–"+x.z:""} ${unit(x.b)}`).join("、")}
+function plan(){const r=me().read;if(!r)return null;const list=rChapters(r.scope),total=Math.ceil(list.length/r.per),s=dnum(r.start);
+return{r,list,total,s,t:today()-s,day:i=>list.slice(i*r.per,(i+1)*r.per),doneN:i=>(r.done[i]||[]).length,full:i=>(r.done[i]||[]).length>=list.slice(i*r.per,(i+1)*r.per).length}}
+const hasRec=r=>!!r&&(Object.values(r.done).some(a=>a.length)||Object.values(r.note).some(x=>x.trim()));
+const rHead=(t,back,right)=>`<div class="hd2"><button onclick="${back}">‹ 返回</button><b>${t}</b>${right||'<button style="visibility:hidden" tabindex="-1" aria-hidden="true">‹ 返回</button>'}</div>`;
+let rMon=null;
+function readingOpen(){rMon=null;me().read?rMain():rPlan()}
+function rMain(mon){const P=plan();if(!P)return rPlan();
+const now=new Date(Math.max(today(),P.s)*864e5);if(mon!=null)rMon=mon;if(rMon==null)rMon=now.getUTCFullYear()*12+now.getUTCMonth();
+const y=Math.floor(rMon/12),m=rMon%12,first=Math.round(Date.UTC(y,m,1)/864e5),days=new Date(Date.UTC(y,m+1,0)).getUTCDate(),wd=new Date(Date.UTC(y,m,1)).getUTCDay();
+let cells="日一二三四五六".split("").map(x=>`<s>${x}</s>`).join("")+"<span></span>".repeat(wd);
+for(let d=1;d<=days;d++){const n=first+d-1,i=n-P.s,inPlan=i>=0&&i<P.total,isT=n===today();let c="",mark="",label="不在計畫內";
+if(inPlan){const k=P.doneN(i),note=(P.r.note[i]||"").trim();
+if(P.full(i)){c="d";mark="✓";label="已讀完"}else if(n<today()){c="m";mark=k?`${k}/${P.day(i).length}`:"未讀";label="未讀完"}else if(isT){mark=k?`${k}/${P.day(i).length}`:"今天";label="今天"}else{c="f";mark=k?`${k}/${P.day(i).length}`:"";label="尚未到"}
+if(note)mark+="📝";if(isT)c+=" t"}else c="x";
+cells+=`<button class="${c}" ${inPlan?`onclick="rDay(${i})"`:"disabled"} aria-label="${m+1}月${d}日 ${label}">${d}<small>${mark}</small></button>`}
+let read=0;Object.values(P.r.done).forEach(a=>read+=a.length);
+let late=0;for(let i=0;i<Math.min(P.t,P.total);i++)if(!P.full(i))late++;
+const ti=P.t>=0&&P.t<P.total?P.t:null;
+show(rHead("讀經進度","home()",'<button onclick="rPlan()">⚙ 計畫</button>')+`<div class="bx"><p class="mu">${RSCOPE[P.r.scope][0]}聖經・每日 ${P.r.per} 章・${P.r.start.replace(/-/g,"/")} 開始</p><div class="bar"><i style="width:${(read/P.list.length*100).toFixed(1)}%"></i></div><p class="mu">已讀 ${read} / ${P.list.length} 章　${late?`落後 ${late} 天`:"進度正常"}　預計 ${dstr(P.s+P.total-1).replace(/-/g,"/")} 完成</p></div>
+<div class="mn"><button onclick="rMain(${rMon-1})" aria-label="上個月">◀</button><b>${y} 年 ${m+1} 月</b><button onclick="rMain(${rMon+1})" aria-label="下個月">▶</button></div><div class="cal">${cells}</div><div class="lg"><span>🟩 已讀完</span><span>🟥 未讀完</span><span>📝 有筆記</span></div>`+
+(ti!=null?`<button class="bx today" onclick="rDay(${ti})"><span class="mu">今日進度（第 ${ti+1} 天）</span><span class="big">${rLabel(P.day(ti))}</span></button>`:`<div class="bx"><p class="mu">${P.t<0?`計畫將於 ${P.r.start.replace(/-/g,"/")} 開始`:"讀經計畫的期間已結束"}</p></div>`)+
+`<button class="main" onclick="rQuiz()">📝 範圍測驗</button>`)}
+function rDay(i){const P=plan(),list=P.day(i),done=P.r.done[i]||[],note=P.r.note[i]||"",d=new Date((P.s+i)*864e5),all=P.full(i);
+show(rHead(`${d.getUTCMonth()+1} 月 ${d.getUTCDate()} 日`,"rMain()")+`<div class="bx" style="text-align:center"><p class="mu">第 ${i+1} 天・當日讀經範圍</p><p class="big">${rLabel(list)}</p></div>
+<div class="chs">${list.map(([b,c],k)=>{const on=done.includes(k),lb=list.some(x=>x[0]!==b)?BK[b]:"";return `<button class="${on?"on":""}" aria-pressed="${on}" onclick="rTick(${i},${k})">${on?"✓ ":""}${lb} ${c} ${unit(b)}</button>`}).join("")}</div>
+<button class="main" onclick="rAll(${i})">${all?"✓ 已完成（點此取消）":"✓ 標記當日讀經完成"}</button>
+<h3 class="l"><label for="rn">讀經筆記</label></h3><textarea id="rn" class="nt" maxlength="1000" placeholder="寫下今天的領受…" oninput="rNote(${i},this.value)">${esc(note)}</textarea><p class="mu" style="text-align:right"><span id="rc">${note.length}</span> / 1000　自動儲存</p><button style="text-align:center" onclick="rQuiz(${i})">用這天範圍出題 ▶</button>`)}
+function rTick(i,k){const r=me().read,a=r.done[i]||(r.done[i]=[]),x=a.indexOf(k);x<0?a.push(k):a.splice(x,1);if(!a.length)delete r.done[i];save();const t=app.scrollTop;rDay(i);app.scrollTop=t}
+function rAll(i){const P=plan();if(P.full(i))delete P.r.done[i];else P.r.done[i]=P.day(i).map((_,k)=>k);save();rDay(i)}
+function rNote(i,v){const r=me().read;if(v.trim())r.note[i]=v;else delete r.note[i];save();rc.textContent=v.length}
+
+/* 計畫設定 */
+let rForm;
+function rPlan(){const r=me().read;rForm={start:r?.start||ymd(new Date()),per:r?.per||3,scope:r?.scope||"all"};
+show(rHead("計畫設定",r?"rMain()":"home()")+`<h3 class="l"><label for="rs">開始日期</label></h3><input type="date" id="rs" value="${rForm.start}" min="2000-01-01" max="2100-12-31" onchange="rForm.start=this.value;rEst()">
+<h3 class="l">每日讀幾章</h3><div class="stp"><button onclick="rStep(-1)" aria-label="減少">−</button><b id="rp"></b><button onclick="rStep(1)" aria-label="增加">＋</button></div>
+<h3 class="l">讀經範圍</h3><div class="ch">${Object.entries(RSCOPE).map(([k,v])=>`<button data-s="${k}" onclick="rForm.scope='${k}';rEst()">${v[0]}</button>`).join("")}</div><div class="bx" id="re"></div>
+<button class="main" onclick="rSave()">儲存設定</button>${hasRec(r)?'<button style="text-align:center" onclick="rExportOnly()">匯出目前進度 PDF</button>':""}<p class="mu" id="rm" role="status"></p><p class="mu">${r?"修改設定會清除目前的讀經紀錄並重新開始；有紀錄時會先詢問是否匯出 PDF。":"讀經順序依聖經目錄排列。"}</p>`);rEst()}
+function rStep(d){rForm.per=Math.max(1,Math.min(20,rForm.per+d));rEst()}
+function rEst(){rp.textContent=rForm.per+" 章";app.querySelectorAll("[data-s]").forEach(b=>{const on=b.dataset.s===rForm.scope;b.className=on?"on":"";b.setAttribute("aria-pressed",on)});
+const n=rChapters(rForm.scope).length,t=Math.ceil(n/rForm.per);re.innerHTML=`<p>共 ${n} 章，約 ${t} 天</p>`+(rForm.start?`<p>預計完成日 ${dstr(dnum(rForm.start)+t-1).replace(/-/g,"/")}</p>`:"")}
+function rApply(f){me().read={start:f.start,per:f.per,scope:f.scope,done:{},note:{}};save();rMon=null;rMain()}
+function rDialog(html){rClose();const o=document.createElement("div");o.className="dlg";o.innerHTML=`<div role="dialog" aria-modal="true">${html}</div>`;document.body.appendChild(o);return o}
+const rClose=()=>document.querySelectorAll(".dlg").forEach(o=>o.remove());
+function rSave(){const r=me().read,f={...rForm};if(!f.start)return rm.textContent="請選擇開始日期";
+if(r&&r.start===f.start&&r.per===f.per&&r.scope===f.scope)return rm.textContent="設定沒有變更，紀錄保留。";
+if(!hasRec(r))return rApply(f);
+const n=Object.values(r.done).filter(a=>a.length).length,k=Object.values(r.note).filter(x=>x.trim()).length;
+const o=rDialog(`<p class="big" style="text-align:center">已有讀經紀錄</p><p>儲存新設定會<b style="color:var(--bad-head)">清除所有讀經資料</b>並重新開始，無法復原。</p><p class="mu">有紀錄 ${n} 天・筆記 ${k} 則</p><p>是否先匯出 PDF？</p><button class="main" data-a="pdf">匯出 PDF 後清除</button><button data-a="clear">不匯出，直接清除</button><button data-a="no">取消（保留原設定）</button><p class="mu" role="status"></p>`);
+o.querySelector("[data-a=no]").onclick=rClose;
+o.querySelector("[data-a=clear]").onclick=()=>{rClose();rApply(f)};
+o.querySelector("[data-a=pdf]").onclick=async e=>{const b=e.target,msg=o.querySelector("[role=status]");b.disabled=true;msg.textContent="製作 PDF 中…";const res=await rExport();b.disabled=false;
+if(res!=="ok"){msg.textContent=res;return}
+const c=rDialog(`<p class="big" style="text-align:center">PDF 已匯出</p><p>請先確認檔案已經存好，再清除紀錄。</p><button class="main" data-a="yes">已存好，清除並重新開始</button><button data-a="no">取消（保留紀錄）</button>`);
+c.querySelector("[data-a=no]").onclick=rClose;c.querySelector("[data-a=yes]").onclick=()=>{rClose();rApply(f)}}}
+async function rExportOnly(){rm.textContent="製作 PDF 中…";const res=await rExport();rm.textContent=res==="ok"?"PDF 已匯出，請到下載項目查看。":res}
+
+/* PDF：以畫布排版後寫成 A4 PDF（不需外部套件，中文用手機內建字型） */
+function rPages(){const P=plan(),W=1240,H=1754,M=90,pages=[];let c,x,y;
+const font=(s,b)=>x.font=`${b?"700 ":""}${s}px "Songti TC","Noto Serif TC","Noto Serif CJK TC","PMingLiU",serif`;
+const page=()=>{c=document.createElement("canvas");c.width=W;c.height=H;x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,W,H);x.fillStyle="#222";x.textBaseline="top";pages.push(c);y=M};
+const need=h=>{if(y+h>H-M)page()};
+const wrap=(t,w)=>{const o=[];for(const para of String(t).split("\n")){let l="";for(const ch of para){if(x.measureText(l+ch).width>w&&l){o.push(l);l=ch}else l+=ch}o.push(l)}return o};
+const text=(t,s=28,b=false,center=false,indent=0)=>{font(s,b);for(const l of wrap(t,W-2*M-indent)){need(s*1.6);font(s,b);x.textAlign=center?"center":"left";x.fillText(l,center?W/2:M+indent,y);y+=s*1.6}x.textAlign="left"};
+page();text("讀經進度紀錄",48,true,true);text(`挑戰者：${db.cur}　　匯出日期：${ymd(new Date()).replace(/-/g,"/")}`,28,false,true);text(`${RSCOPE[P.r.scope][0]}聖經・每日 ${P.r.per} 章・${P.r.start.replace(/-/g,"/")} 開始`,28,false,true);y+=20;
+const keys=[...Object.keys(P.r.done),...Object.keys(P.r.note)].map(Number),last=Math.min(P.total-1,Math.max(P.t,keys.length?Math.max(...keys):-1));
+let full=0,read=0,miss=0;Object.values(P.r.done).forEach(a=>read+=a.length);for(let i=0;i<=last;i++){if(P.full(i))full++;else if(i<P.t)miss++}
+text(`摘要：完成 ${full} 天，已讀 ${read} 章，未讀完 ${miss} 天`,30,true);y+=12;
+const cols=[M,M+190,W-M-190,W-M],row=(a,b,d,bold)=>{font(26,bold);const ls=wrap(b,cols[2]-cols[1]-24),h=ls.length*38+14;if(y+h>H-M){page();if(!bold)row("日期","範圍","狀態",true)}font(26,bold);x.strokeStyle="#888";x.lineWidth=1;for(let i=0;i<3;i++)x.strokeRect(cols[i],y,cols[i+1]-cols[i],h);x.fillText(a,cols[0]+12,y+10);ls.forEach((l,i)=>x.fillText(l,cols[1]+12,y+10+i*38));x.fillText(d,cols[2]+12,y+10);y+=h};
+if(last>=0){row("日期","範圍","狀態",true);for(let i=0;i<=last;i++){const k=P.doneN(i);row(dstr(P.s+i).replace(/-/g,"/"),rLabel(P.day(i)),P.full(i)?"✓ 完成":k?`${k}/${P.day(i).length} 章`:"未讀")}}
+const notes=Object.keys(P.r.note).map(Number).sort((a,b)=>a-b);
+if(notes.length){y+=30;need(160);text("讀經筆記",36,true);for(const i of notes){y+=14;need(110);text(`${dstr(P.s+i).replace(/-/g,"/")}　${rLabel(P.day(i))}`,28,true);text(P.r.note[i],28,false,false,24)}}
+return pages}
+function rPdf(){const pages=rPages(),enc=new TextEncoder(),parts=[],off=[];let len=0;
+const put=v=>{const u=typeof v==="string"?enc.encode(v):v;parts.push(u);len+=u.length},obj=(n,body,stream)=>{off[n]=len;put(`${n} 0 obj\n${body}\n`);if(stream){put("stream\n");put(stream);put("\nendstream\n")}put("endobj\n")};
+put("%PDF-1.4\n");const N=pages.length;obj(1,"<</Type/Catalog/Pages 2 0 R>>");obj(2,`<</Type/Pages/Count ${N}/Kids[${pages.map((_,i)=>3+i*3+" 0 R").join(" ")}]>>`);
+pages.forEach((c,i)=>{const p=3+i*3,bin=atob(c.toDataURL("image/jpeg",.85).split(",")[1]),img=Uint8Array.from(bin,ch=>ch.charCodeAt(0)),cmd="q 595 0 0 842 0 0 cm /I Do Q";
+obj(p,`<</Type/Page/Parent 2 0 R/MediaBox[0 0 595 842]/Resources<</XObject<</I ${p+2} 0 R>>>>/Contents ${p+1} 0 R>>`);obj(p+1,`<</Length ${cmd.length}>>`,cmd);
+obj(p+2,`<</Type/XObject/Subtype/Image/Width ${c.width}/Height ${c.height}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${img.length}>>`,img)});
+const xr=len,total=3+N*3;put(`xref\n0 ${total}\n0000000000 65535 f \n`);for(let n=1;n<total;n++)put(String(off[n]).padStart(10,"0")+" 00000 n \n");put(`trailer\n<</Size ${total}/Root 1 0 R>>\nstartxref\n${xr}\n%%EOF`);
+return new Blob(parts,{type:"application/pdf"})}
+const DL=window.claude&&window.claude.use?window.claude.use("downloads").catch(()=>null):null;
+async function rExport(){const fail="無法匯出 PDF。請改用 Safari 或 Chrome 開啟後再試（LINE 等內建瀏覽器可能不支援下載）。";
+try{const data=rPdf(),filename=`讀經進度_${db.cur.replace(/[^\p{L}\p{N} _-]/gu,"")||"挑戰者"}_${ymd(new Date())}.pdf`;
+if(DL){const d=await DL;if(!d)return "目前的檢視方式無法下載檔案，紀錄保持不變。";await d.save({filename,data});return "ok"}
+if(/claude/i.test(location.hostname))return "claude.ai 版目前無法下載 PDF，紀錄保持不變。";
+const a=document.createElement("a");a.href=URL.createObjectURL(data);a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);return "ok"}
+catch(e){return e&&e.code==="declined"?"已取消下載，紀錄保持不變。":fail}}
+
+/* 經文（測驗時才載入） */
+let bibleP;
+function loadBible(){return window.BIBLE?Promise.resolve():bibleP||(bibleP=new Promise((ok,no)=>{const s=document.createElement("script");s.src="bible.js";s.onload=ok;s.onerror=()=>{bibleP=null;s.remove();no()};document.head.appendChild(s)}))}
+
+/* 出題 */
+const TERMS={
+人物:"亞當 夏娃 該隱 亞伯 挪亞 亞伯蘭 亞伯拉罕 撒萊 撒拉 羅得 夏甲 以實瑪利 以撒 利百加 以掃 雅各 拉班 拉結 約瑟 法老 摩西 亞倫 米利暗 葉忒羅 約書亞 迦勒 拿答 亞比戶 以利亞撒 以他瑪 巴蘭 喇合 底波拉 巴拉 基甸 耶弗他 參孫 大利拉 路得 拿俄米 波阿斯 哈拿 撒母耳 掃羅 約拿單 大衛 歌利亞 押沙龍 所羅門 拿單 以利亞 以利沙 乃縵 亞哈 耶洗別 希西家 約西亞 以賽亞 耶利米 以西結 但以理 約拿 尼希米 以斯拉 以斯帖 末底改 哈曼 約伯 尼布甲尼撒 耶穌 馬利亞 希律 彼得 安得烈 約翰 腓力 多馬 馬太 猶大 馬大 拉撒路 撒該 尼哥德慕 彼拉多 巴拉巴 司提反 掃羅 保羅 巴拿巴 西拉 提摩太 提多 呂底亞 哥尼流 亞拿尼亞",
+地點:"伊甸園 巴別 吾珥 哈蘭 迦南 埃及 所多瑪 蛾摩拉 伯特利 希伯崙 示劍 別是巴 米甸 何烈山 西奈山 西奈曠野 紅海 曠野 約但河 耶利哥 伯利恆 耶路撒冷 錫安 撒馬利亞 迦密山 示羅 基遍 尼尼微 巴比倫 書珊 拿撒勒 加利利 迦百農 伯大尼 橄欖山 客西馬尼 各各他 大馬士革 安提阿 哥林多 以弗所 腓立比 羅馬 拔摩",
+事物:"方舟 彩虹 祭壇 帳幕 會幕 約櫃 法櫃 施恩座 幔子 燈臺 香爐 胸牌 以弗得 冠冕 嗎哪 鵪鶉 磐石 雲柱 火柱 法版 律法 誡命 號角 聖殿 寶座 十字架 葡萄樹 葡萄園 麥子 稗子 芥菜種 無花果樹 橄欖樹 香柏樹 牧人 羊群 獅子 鴿子 駱駝 驢駒 漁網 銀錢 油燈 馬槽 荊棘",
+材料:"皂莢木 香柏木 歌斐木 精金 金子 銀子 細麻 紅瑪瑙 清橄欖油 羊毛 石頭 麻布",
+品格:"信心 盼望 愛心 恩典 慈愛 憐憫 公義 聖潔 智慧 聰明 謙卑 溫柔 忍耐 喜樂 平安 感謝 讚美 禱告 悔改 赦免 救恩 永生 榮耀 能力 安息 應許 真理 生命 光明 順服 敬畏 剛強 安慰"};
+const ALIAS=[["亞伯蘭","亞伯拉罕"],["撒萊","撒拉"],["掃羅","保羅"],["帳幕","會幕"],["約櫃","法櫃"],["精金","金子"],["西奈山","何烈山","西奈曠野"],["耶路撒冷","錫安"]];
+const TL=Object.entries(TERMS).flatMap(([cat,s])=>[...new Set(s.split(" "))].map(w=>({w,cat}))).sort((a,b)=>b.w.length-a.w.length);
+const kin=(a,b)=>a===b||a.includes(b)||b.includes(a)||ALIAS.some(g=>g.includes(a)&&g.includes(b));
+const others=(pool,a,text)=>{const o=[];for(const w of mix(pool)){if(o.length===3)break;if(!text.includes(w)&&!kin(w,a)&&!o.some(v=>kin(v,w)))o.push(w)}return o};
+const vText=(b,c,v)=>window.BIBLE[b][c-1][v-1].replace(/[\s\u3000]/g,"");
+const rq_=(type,b,c,v,question,a,wrong,extra)=>{const options=mix([a,...wrong]);return{id:`R${type}${b}_${c}_${v}`,question,options,answerIndex:options.indexOf(a),reference:`${BK[b]} ${c}:${v}`,fullVerse:vText(b,c,v),eventSummary:"",moralLesson:"",ch:`${b}:${c}`,v:`${b}:${c}:${v}`,...extra}};
+function qCloze(b,c,v,t){if(t.length<12||t.length>64)return;const used=[],hits=[];
+for(const {w,cat} of TL){let i=t.indexOf(w);if(i<0||used.some(([s,e])=>i<e&&i+w.length>s))continue;used.push([i,i+w.length]);if(t.indexOf(w,i+w.length)<0)hits.push({w,cat})}
+const good=hits.filter(h=>!/^(以色列|猶大族|猶大支派)/.test(h.w)&&!(h.w==="猶大"&&/猶大(地|人|支派|的城|王|國)/.test(t))&&!(h.w==="約翰"&&b>65));
+if(!good.length)return;const order={人物:0,地點:1,事物:2,品格:3,材料:4};const h=mix(good).sort((p,q)=>order[p.cat]-order[q.cat])[0];
+const w=others(TERMS[h.cat].split(" "),h.w,t);if(w.length<3)return;return rq_("f",b,c,v,`「${t.replace(h.w,"＿＿＿")}」`,h.w,w)}
+const SPK="耶和華 耶穌 摩西 亞倫 亞伯拉罕 雅各 約瑟 法老 約書亞 撒母耳 掃羅 大衛 所羅門 以利亞 以利沙 彼得 保羅 彼拉多 馬大 約伯 天使 百姓 門徒 法利賽人".split(" ");
+function qWho(b,c,v,t){const m=t.match(new RegExp("(?:^|[。；！？，])("+SPK.join("|")+"|神)(?:就|又)?(?:回答(?:他|他們)?|對[^，。；：]{1,8})?說：(.{8,})$"));if(!m)return;
+const a=m[1],q=m[2].length>44?m[2].slice(0,m[2].lastIndexOf("，",44)+1)+"……":m[2];if(q.length<8||q.includes(a)||/說：/.test(q))return;
+const pool=SPK.filter(s=>!((a==="耶和華"||a==="耶穌")&&s==="耶和華")&&!(a==="耶和華"&&s==="耶穌")&&!(a==="神"&&(s==="耶和華"||s==="耶穌")));
+const w=others(pool,a,t);if(w.length<3)return;return rq_("w",b,c,v,`「${q}」<br>這句話是誰說的？（${BK[b]} ${c} ${unit(b)}）`,a,w)}
+function qMade(b,c,v,t){const mats="皂莢木 香柏木 歌斐木 精金 銅 細麻 石頭 泥土 麻布".split(" ");const m=t.match(/用(皂莢木|香柏木|歌斐木|精金|銅|細麻|石頭|泥土|麻布)(?:做|作)([^，。；：、]{1,8})(?=[，。；])/);
+if(!m||/[你我他她它的了]/.test(m[2])||mats.some(x=>m[2].includes(x)))return;const w=others(mats,m[1],t);if(w.length<3)return;return rq_("m",b,c,v,`${BK[b]} ${c} ${unit(b)}記載，「${m[2]}」是用什麼做的？`,m[1],w)}
+const halves=t=>{if(t.length<18||t.length>52)return;const cut=[...t.matchAll(/[，；：]/g)].map(m=>m.index+1).filter(i=>i>=8&&t.length-i>=7);if(!cut.length)return;const i=cut.sort((a,b)=>Math.abs(a-t.length/2)-Math.abs(b-t.length/2))[0];return[t.slice(0,i),t.slice(i)]};
+function qNext(b,c,v,t,pool){const h=halves(t);if(!h)return;const w=others(pool.filter(s=>Math.abs(s.length-h[1].length)<=10),h[1],t);if(w.length<3)return;return rq_("n",b,c,v,`「${h[0]}」<br>下一句是什麼？`,h[1],w)}
+function famous(){const s=new Set();(window.CARDDATA||[]).forEach(c=>{const m=String(c.reference).match(/^(\S+?)\s*(\d+):(\d+)(?:[-–](\d+))?/);if(!m)return;const b=BK.indexOf(m[1]);for(let v=+m[3];v<=+(m[4]||m[3]);v++)s.add(`${b}:${m[2]}:${v}`)});return s}
+function bankFor(keys){return LEVELS.flatMap(l=>l.questions).filter(x=>{const refs=x.reference.split("；").map(r=>r.trim().match(/^(\S+) (\d+):/));return refs.every(m=>m&&keys.has(`${BK.indexOf(m[1])}:${+m[2]}`))})}
+function rBuild(list,n){const keys=new Set(list.map(([b,c])=>b+":"+c));const out=mix(bankFor(keys)).slice(0,n).map(x=>({...x,options:x.options,bank:true}));
+if(out.length>=n)return mix(out);
+const taken=new Set(out.flatMap(x=>x.reference.split("；")));const byCh=mix(list.map(([b,c])=>({b,c,vs:mix(window.BIBLE[b][c-1].map((_,i)=>i+1)).filter(v=>{const t=vText(b,c,v);return t.length>=8&&!/見上節|併於|併入/.test(t)&&!taken.has(`${BK[b]} ${c}:${v}`)})})));
+const fam=famous();byCh.forEach(h=>h.vs.sort((p,q)=>fam.has(`${h.b}:${h.c}:${q}`)-fam.has(`${h.b}:${h.c}:${p}`)));
+let pool=[];const half=(b,c)=>window.BIBLE[b][c-1].forEach((_,i)=>{const h=halves(vText(b,c,i+1));if(h)pool.push(h[1])});
+for(const h of byCh.slice(0,60))half(h.b,h.c);
+for(let k=1;pool.length<12&&k<6;k++){const [b,c]=list[0];if(c+k<=+CH[b])half(b,c+k);if(c-k>0)half(b,c-k)}
+const special=Math.ceil((n-out.length)/3);let made=0,tick=0,alive=byCh.length,at=0;
+while(out.length<n&&alive){const h=byCh[at++%byCh.length];if(!h.vs.length){alive=byCh.filter(x=>x.vs.length).length;continue}
+const v=h.vs.shift(),t=vText(h.b,h.c,v);let q=made<special&&(qMade(h.b,h.c,v,t)||qWho(h.b,h.c,v,t));if(q)made++;
+else{const f=[qCloze,(b,c,v,t)=>qNext(b,c,v,t,pool)];if(tick%3===2)f.reverse();q=f[0](h.b,h.c,v,t)||f[1](h.b,h.c,v,t);if(q)tick++}
+if(q)out.push(q)}
+return mix(out)}
+
+/* 測驗畫面 */
+let rqz={mode:"today",count:10,day:null,from:null,to:null},rg;
+function rScope(){const P=plan(),ti=P.t>=0&&P.t<P.total?P.t:null;
+if(rqz.mode==="day")return P.day(rqz.day);
+if(rqz.mode==="today")return ti==null?[]:P.day(ti);
+if(rqz.mode==="week"){if(ti==null)return[];const s=Math.max(0,ti-new Date(today()*864e5).getUTCDay());return P.list.slice(s*P.r.per,(ti+1)*P.r.per)}
+if(rqz.mode==="read")return Object.entries(P.r.done).sort((a,b)=>a[0]-b[0]).flatMap(([i,a])=>P.day(+i).filter((_,k)=>a.includes(k)));
+const a=Math.min(rqz.from,rqz.to),z=Math.max(rqz.from,rqz.to);return P.list.slice(a,z+1)}
+function rQuiz(day){const P=plan();if(day!=null){rqz.mode="day";rqz.day=day}else if(rqz.mode==="day")rqz.mode="today";
+if(rqz.from==null||rqz.from>=P.list.length||rqz.to>=P.list.length){const i=Math.max(0,Math.min(P.total-1,P.t));rqz.from=0;rqz.to=Math.min(P.list.length-1,(i+1)*P.r.per-1)}
+rSet()}
+function rPick(w,b,c){const P=plan(),i=P.list.findIndex(x=>x[0]===b&&x[1]===c);rqz[w]=i<0?P.list.findIndex(x=>x[0]===b):i;rSet()}
+function rSet(){const P=plan(),list=rScope(),cus=rqz.mode==="custom";
+const sel=w=>{const [b,c]=P.list[rqz[w]],books=[...new Set(P.list.map(x=>x[0]))];return `<div class="sel2"><span>${w==="from"?"從":"到"}</span><select aria-label="書卷" onchange="rPick('${w}',+this.value,1)">${books.map(k=>`<option value="${k}" ${k===b?"selected":""}>${BK[k]}</option>`).join("")}</select><select aria-label="章" onchange="rPick('${w}',${b},+this.value)">${Array.from({length:+CH[b]},(_,k)=>`<option value="${k+1}" ${k+1===c?"selected":""}>${k+1} ${unit(b)}</option>`).join("")}</select></div>`};
+const modes=[...(rqz.mode==="day"?[["day","這一天"]]:[]),["today","今日"],["week","本週"],["read","已讀全部"],["custom","自訂"]];
+const t=app.scrollTop;
+show(rHead("範圍測驗",rqz.mode==="day"?`rDay(${rqz.day})`:"rMain()")+`<h3 class="l">出題範圍</h3><div class="ch">${modes.map(([k,v])=>`<button class="${rqz.mode===k?"on":""}" aria-pressed="${rqz.mode===k}" onclick="rqz.mode='${k}';rSet()">${v}</button>`).join("")}</div>
+<div class="bx"><p class="big">${list.length?(list.length>12&&rqz.mode==="read"?`已讀 ${list.length} 章`:rLabel(list)):rqz.mode==="read"?"還沒有已讀的章節":"今天不在讀經計畫期間"}</p><p class="mu">只能選讀經計畫內的章節</p></div>${cus?sel("from")+sel("to"):""}
+<h3 class="l">題數</h3><div class="ch">${[5,10,20,30].map(n=>`<button class="${rqz.count===n?"on":""}" aria-pressed="${rqz.count===n}" onclick="rqz.count=${n};rSet()">${n}</button>`).join("")}</div><button class="main" ${list.length?"":"disabled"} onclick="rStart()">開始測驗</button><p class="mu" id="rm" role="status"></p>`);app.scrollTop=t}
+async function rStart(){const list=rScope(),label=list.length>12&&rqz.mode==="read"?`已讀 ${list.length} 章`:rLabel(list);rm.textContent="載入經文中…";
+try{await loadBible()}catch(e){if(window.rm)rm.textContent="經文檔載入失敗。請確認 bible.js 和遊戲放在同一個資料夾，且網路正常。";return}
+if(!app.contains(window.rm))return;const q=rBuild(list,rqz.count);if(!q.length)return rm.textContent="這個範圍出不了題，請擴大範圍。";
+rg={q,k:0,ok:0,bad:[],label};rAsk()}
+const rBar=()=>`<div class="qbar"><button class="back" onclick="rSet()" aria-label="離開測驗">‹ 離開</button><div id="top"><div class="seg" role="img" aria-label="第 ${rg.k+1} 題，共 ${rg.q.length} 題">${rg.q.length>12?`<i class="done" style="flex:${rg.k||.001}"></i><i style="flex:${rg.q.length-rg.k}"></i>`:rg.q.map((_,i)=>`<i class="${i<rg.k?"done":i===rg.k?"now":""}"></i>`).join("")}</div><span class="num">${rg.k+1} / ${rg.q.length}</span></div></div><p class="lv">讀經測驗・${rg.label}</p>${rg.q.length<rqz.count&&!rg.k?`<p class="hint">這個範圍可出 ${rg.q.length} 題</p>`:""}`;
+function rAsk(){const x=rg.q[rg.k];rg.lock=false;rg.o=mix(x.options);show(rBar()+`<div class="card"><p class="q">${x.question}</p></div><div id="ops">${rg.o.map((o,j)=>`<button class="op" onclick="rAnswer(${j})">${o}</button>`).join("")}</div>`)}
+const rFaved=x=>(me().fav||[]).includes(x.id);
+function rAnswer(j){if(rg.lock)return;rg.lock=true;const x=rg.q[rg.k],a=x.options[x.answerIndex],ok=rg.o[j]===a;ok?rg.ok++:rg.bad.push(x);
+ops.innerHTML=`${ok?`<p role="status"><b>✅ 答對了！</b><br>正解：${a}</p>`:`<div class="bad" role="alert"><h2>❌ 答錯了！</h2><p>✖ 你選的：<s>${rg.o[j]}</s></p><p class="yes">✔ 正確答案：<b>${a}</b></p></div>`}${detail(x)}<button onclick="rFav(this)">${rFaved(x)?"★ 已收藏":"☆ 收藏金句"}</button><button class="main" onclick="rNext()">${rg.k<rg.q.length-1?"下一題":"看成績"}</button>`}
+function rFav(btn){const x=rg.q[rg.k];if(!x.bank){const{bank,ch,v,...keep}=x;(me().rq||={})[x.id]={...keep,question:x.question.replace(/<br>/g," ")}}fav(x.id,btn);if(!x.bank&&!rFaved(x))delete me().rq[x.id];save()}
+function rNext(){if(++rg.k<rg.q.length)return rAsk();
+show(`<h1>讀完了，很好！</h1><div class="bx" style="text-align:center"><p class="mu">讀經測驗・${rg.label}</p><p class="big">答對 ${rg.ok} / ${rg.q.length}</p></div>${rg.bad.length?`<h3 class="l">再讀一次這幾節</h3>${rg.bad.map(x=>`<div class="bx"><p class="mu">${x.reference}</p><p>${x.fullVerse}</p></div>`).join("")}`:'<p style="text-align:center">全部答對 🎉</p>'}<button class="main" onclick="rStart()">同範圍再測一次</button><button style="text-align:center" onclick="rMain()">回讀經進度</button><p class="mu" id="rm" role="status"></p>`)}
+
+/* 首頁入口 */
+const homeR=home;home=function(pg){homeR(pg);const t=app.querySelector(".tiles");if(!t)return;const P=plan(),b=document.createElement("button");b.className="wide";b.onclick=readingOpen;
+b.innerHTML=`📅 讀經進度<small>${P?(P.t>=0&&P.t<P.total?"今日："+rLabel(P.day(P.t)):"查看月曆"):"設定讀經計畫"}</small>`;t.before(b)};
 db.p[db.cur]?home():login();
 </script></body></html>
