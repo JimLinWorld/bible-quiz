@@ -75,6 +75,7 @@ button.bx.today{display:block;text-align:center}button.bx.today span{display:blo
 .cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:6px 0;text-align:center}.cal s{text-decoration:none;font-size:min(.75rem,16px);color:var(--text-muted)}
 .cal button{height:44px;margin:0;padding:0;border-radius:8px;border:2px solid transparent;box-shadow:none;font-size:min(.85rem,18px);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1;text-align:center}.cal small{font-size:min(.65rem,12px);white-space:nowrap}
 .cal button.d{background:var(--ok-bg);border-color:var(--ok-line)}.cal button.m{background:var(--no-bg)}.cal button.t{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}.cal button.f{opacity:.65}.cal button.x{opacity:.3}
+.row2{display:flex;gap:8px}.row2 button{flex:1;text-align:center;font-size:min(1rem,19px);white-space:nowrap;padding-left:2px;padding-right:2px}
 .lg{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 14px;font-size:min(.75rem,16px);color:var(--text-muted)}
 textarea.nt{display:block;height:150px;resize:none;border-radius:12px;font-size:.95rem;line-height:1.6;background:var(--deep)}
 .ch,.chs{display:flex;gap:6px;margin:4px 0}.chs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.ch button,.chs button{flex:1;min-width:0;margin:0;text-align:center;border-width:2px;border-radius:12px;padding:6px 2px;font-size:min(.9rem,19px)}.chs button{white-space:nowrap}.ch button.on,.chs button.on{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent);font-weight:700}
@@ -327,7 +328,7 @@ const ti=P.t>=0&&P.t<P.total?P.t:null;
 show(rHead("讀經進度","home()",'<button onclick="rPlan()">⚙ 計畫</button>')+`<div class="bx"><p class="mu">${RSCOPE[P.r.scope][0]}聖經・每日 ${P.r.per} 章・${P.r.start.replace(/-/g,"/")} 開始</p><div class="bar"><i style="width:${(read/P.list.length*100).toFixed(1)}%"></i></div><p class="mu">已讀 ${read} / ${P.list.length} 章　${late?`落後 ${late} 天`:"進度正常"}　預計 ${dstr(P.s+P.total-1).replace(/-/g,"/")} 完成</p></div>
 <div class="mn"><button onclick="rMain(${rMon-1})" aria-label="上個月">◀</button><b>${y} 年 ${m+1} 月</b><button onclick="rMain(${rMon+1})" aria-label="下個月">▶</button></div><div class="cal">${cells}</div><div class="lg"><span>🟩 已讀完</span><span>🟥 未讀完</span><span>📝 有筆記</span></div>`+
 (ti!=null?`<button class="bx today" onclick="rDay(${ti})"><span class="mu">今日進度（第 ${ti+1} 天）</span><span class="big">${rLabel(P.day(ti))}</span></button>`:`<div class="bx"><p class="mu">${P.t<0?`計畫將於 ${P.r.start.replace(/-/g,"/")} 開始`:"讀經計畫的期間已結束"}</p></div>`)+
-`<button class="main" onclick="rQuiz()">📝 範圍測驗</button>`)}
+`<div class="row2"><button class="main" onclick="rQuiz()">📝 範圍測驗</button><button onclick="rExp()">📄 匯出 PDF</button></div>`)}
 function rDay(i){const P=plan(),list=P.day(i),done=P.r.done[i]||[],note=P.r.note[i]||"",d=new Date((P.s+i)*864e5),all=P.full(i);
 show(rHead(`${d.getUTCMonth()+1} 月 ${d.getUTCDate()} 日`,"rMain()")+`<div class="bx" style="text-align:center"><p class="mu">第 ${i+1} 天・當日讀經範圍</p><p class="big">${rLabel(list)}</p></div>
 <div class="chs">${list.map(([b,c],k)=>{const on=done.includes(k),lb=list.some(x=>x[0]!==b)?BK[b]:"";return `<button class="${on?"on":""}" aria-pressed="${on}" onclick="rTick(${i},${k})">${on?"✓ ":""}${lb} ${c} ${unit(b)}</button>`}).join("")}</div>
@@ -343,7 +344,7 @@ function rPlan(){const r=me().read;rForm={start:r?.start||ymd(new Date()),per:r?
 show(rHead("計畫設定",r?"rMain()":"home()")+`<h3 class="l"><label for="rs">開始日期</label></h3><input type="date" id="rs" value="${rForm.start}" min="2000-01-01" max="2100-12-31" onchange="rForm.start=this.value;rEst()">
 <h3 class="l">每日讀幾章</h3><div class="stp"><button onclick="rStep(-1)" aria-label="減少">−</button><b id="rp"></b><button onclick="rStep(1)" aria-label="增加">＋</button></div>
 <h3 class="l">讀經範圍</h3><div class="ch">${Object.entries(RSCOPE).map(([k,v])=>`<button data-s="${k}" onclick="rForm.scope='${k}';rEst()">${v[0]}</button>`).join("")}</div><div class="bx" id="re"></div>
-<button class="main" onclick="rSave()">儲存設定</button>${hasRec(r)?'<button style="text-align:center" onclick="rExportOnly()">匯出目前進度 PDF</button>':""}<p class="mu" id="rm" role="status"></p><p class="mu">${r?"修改設定會清除目前的讀經紀錄並重新開始；有紀錄時會先詢問是否匯出 PDF。":"讀經順序依聖經目錄排列。"}</p>`);rEst()}
+<button class="main" onclick="rSave()">儲存設定</button>${r?'<button style="text-align:center" onclick="rExp()">📄 匯出 PDF</button>':""}<p class="mu" id="rm" role="status"></p><p class="mu">${r?"修改設定會清除目前的讀經紀錄並重新開始；有紀錄時會先詢問是否匯出 PDF。":"讀經順序依聖經目錄排列。"}</p>`);rEst()}
 function rStep(d){rForm.per=Math.max(1,Math.min(20,rForm.per+d));rEst()}
 function rEst(){rp.textContent=rForm.per+" 章";app.querySelectorAll("[data-s]").forEach(b=>{const on=b.dataset.s===rForm.scope;b.className=on?"on":"";b.setAttribute("aria-pressed",on)});
 const n=rChapters(rForm.scope).length,t=Math.ceil(n/rForm.per);re.innerHTML=`<p>共 ${n} 章，約 ${t} 天</p>`+(rForm.start?`<p>預計完成日 ${dstr(dnum(rForm.start)+t-1).replace(/-/g,"/")}</p>`:"")}
@@ -361,25 +362,26 @@ o.querySelector("[data-a=pdf]").onclick=async e=>{const b=e.target,msg=o.querySe
 if(res!=="ok"){msg.textContent=res;return}
 const c=rDialog(`<p class="big" style="text-align:center">PDF 已匯出</p><p>請先確認檔案已經存好，再清除紀錄。</p><button class="main" data-a="yes">已存好，清除並重新開始</button><button data-a="no">取消（保留紀錄）</button>`);
 c.querySelector("[data-a=no]").onclick=rClose;c.querySelector("[data-a=yes]").onclick=()=>{rClose();rApply(f)}}}
-async function rExportOnly(){rm.textContent="製作 PDF 中…";const res=await rExport();rm.textContent=res==="ok"?"PDF 已匯出，請到下載項目查看。":res}
 
 /* PDF：以畫布排版後寫成 A4 PDF（不需外部套件，中文用手機內建字型） */
-function rPages(){const P=plan(),W=1240,H=1754,M=90,pages=[];let c,x,y;
+const rLast=P=>{const k=[...Object.keys(P.r.done),...Object.keys(P.r.note)].map(Number);return Math.min(P.total-1,Math.max(P.t,k.length?Math.max(...k):-1))};
+function rStat(P,a,z){let full=0,read=0,miss=0,notes=0;for(let i=a;i<=z;i++){read+=P.doneN(i);if(P.full(i))full++;else if(i<P.t)miss++;if((P.r.note[i]||"").trim())notes++}return{full,read,miss,notes}}
+function rPages(from,to){const P=plan(),a0=from??0,z0=to??rLast(P),W=1240,H=1754,M=90,pages=[];let c,x,y;
 const font=(s,b)=>x.font=`${b?"700 ":""}${s}px "Songti TC","Noto Serif TC","Noto Serif CJK TC","PMingLiU",serif`;
 const page=()=>{c=document.createElement("canvas");c.width=W;c.height=H;x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,W,H);x.fillStyle="#222";x.textBaseline="top";pages.push(c);y=M};
 const need=h=>{if(y+h>H-M)page()};
 const wrap=(t,w)=>{const o=[];for(const para of String(t).split("\n")){let l="";for(const ch of para){if(x.measureText(l+ch).width>w&&l){o.push(l);l=ch}else l+=ch}o.push(l)}return o};
 const text=(t,s=28,b=false,center=false,indent=0)=>{font(s,b);for(const l of wrap(t,W-2*M-indent)){need(s*1.6);font(s,b);x.textAlign=center?"center":"left";x.fillText(l,center?W/2:M+indent,y);y+=s*1.6}x.textAlign="left"};
 page();text("讀經進度紀錄",48,true,true);text(`挑戰者：${db.cur}　　匯出日期：${ymd(new Date()).replace(/-/g,"/")}`,28,false,true);text(`${RSCOPE[P.r.scope][0]}聖經・每日 ${P.r.per} 章・${P.r.start.replace(/-/g,"/")} 開始`,28,false,true);y+=20;
-const keys=[...Object.keys(P.r.done),...Object.keys(P.r.note)].map(Number),last=Math.min(P.total-1,Math.max(P.t,keys.length?Math.max(...keys):-1));
-let full=0,read=0,miss=0;Object.values(P.r.done).forEach(a=>read+=a.length);for(let i=0;i<=last;i++){if(P.full(i))full++;else if(i<P.t)miss++}
-text(`摘要：完成 ${full} 天，已讀 ${read} 章，未讀完 ${miss} 天`,30,true);y+=12;
+const day=i=>dstr(P.s+i).replace(/-/g,"/");
+if(from!=null)text(`匯出範圍：${day(a0)} – ${day(z0)}`,28,false,true);y+=20;
+const st=rStat(P,a0,z0);text(`摘要：完成 ${st.full} 天，已讀 ${st.read} 章，未讀完 ${st.miss} 天`,30,true);y+=12;
 const cols=[M,M+190,W-M-190,W-M],row=(a,b,d,bold)=>{font(26,bold);const ls=wrap(b,cols[2]-cols[1]-24),h=ls.length*38+14;if(y+h>H-M){page();if(!bold)row("日期","範圍","狀態",true)}font(26,bold);x.strokeStyle="#888";x.lineWidth=1;for(let i=0;i<3;i++)x.strokeRect(cols[i],y,cols[i+1]-cols[i],h);x.fillText(a,cols[0]+12,y+10);ls.forEach((l,i)=>x.fillText(l,cols[1]+12,y+10+i*38));x.fillText(d,cols[2]+12,y+10);y+=h};
-if(last>=0){row("日期","範圍","狀態",true);for(let i=0;i<=last;i++){const k=P.doneN(i);row(dstr(P.s+i).replace(/-/g,"/"),rLabel(P.day(i)),P.full(i)?"✓ 完成":k?`${k}/${P.day(i).length} 章`:"未讀")}}
-const notes=Object.keys(P.r.note).map(Number).sort((a,b)=>a-b);
+if(z0>=a0){row("日期","範圍","狀態",true);for(let i=a0;i<=z0;i++){const k=P.doneN(i);row(day(i),rLabel(P.day(i)),P.full(i)?"✓ 完成":k?`${k}/${P.day(i).length} 章`:i>P.t?"尚未到":"未讀")}}
+const notes=Object.keys(P.r.note).map(Number).filter(i=>i>=a0&&i<=z0).sort((a,b)=>a-b);
 if(notes.length){y+=30;need(160);text("讀經筆記",36,true);for(const i of notes){y+=14;need(110);text(`${dstr(P.s+i).replace(/-/g,"/")}　${rLabel(P.day(i))}`,28,true);text(P.r.note[i],28,false,false,24)}}
 return pages}
-function rPdf(){const pages=rPages(),enc=new TextEncoder(),parts=[],off=[];let len=0;
+function rPdf(from,to){const pages=rPages(from,to),enc=new TextEncoder(),parts=[],off=[];let len=0;
 const put=v=>{const u=typeof v==="string"?enc.encode(v):v;parts.push(u);len+=u.length},obj=(n,body,stream)=>{off[n]=len;put(`${n} 0 obj\n${body}\n`);if(stream){put("stream\n");put(stream);put("\nendstream\n")}put("endobj\n")};
 put("%PDF-1.4\n");const N=pages.length;obj(1,"<</Type/Catalog/Pages 2 0 R>>");obj(2,`<</Type/Pages/Count ${N}/Kids[${pages.map((_,i)=>3+i*3+" 0 R").join(" ")}]>>`);
 pages.forEach((c,i)=>{const p=3+i*3,bin=atob(c.toDataURL("image/jpeg",.85).split(",")[1]),img=Uint8Array.from(bin,ch=>ch.charCodeAt(0)),cmd="q 595 0 0 842 0 0 cm /I Do Q";
@@ -388,12 +390,29 @@ obj(p+2,`<</Type/XObject/Subtype/Image/Width ${c.width}/Height ${c.height}/Color
 const xr=len,total=3+N*3;put(`xref\n0 ${total}\n0000000000 65535 f \n`);for(let n=1;n<total;n++)put(String(off[n]).padStart(10,"0")+" 00000 n \n");put(`trailer\n<</Size ${total}/Root 1 0 R>>\nstartxref\n${xr}\n%%EOF`);
 return new Blob(parts,{type:"application/pdf"})}
 const DL=window.claude&&window.claude.use?window.claude.use("downloads").catch(()=>null):null;
-async function rExport(){const fail="無法匯出 PDF。請改用 Safari 或 Chrome 開啟後再試（LINE 等內建瀏覽器可能不支援下載）。";
-try{const data=rPdf(),filename=`讀經進度_${db.cur.replace(/[^\p{L}\p{N} _-]/gu,"")||"挑戰者"}_${ymd(new Date())}.pdf`;
+async function rExport(from,to){const fail="無法匯出 PDF。請改用 Safari 或 Chrome 開啟後再試（LINE 等內建瀏覽器可能不支援下載）。";
+try{const P=plan(),data=rPdf(from,to),filename=`讀經進度_${db.cur.replace(/[^\p{L}\p{N} _-]/gu,"")||"挑戰者"}_${from!=null?dstr(P.s+from)+"至"+dstr(P.s+to):ymd(new Date())}.pdf`;
 if(DL){const d=await DL;if(!d)return "目前的檢視方式無法下載檔案，紀錄保持不變。";await d.save({filename,data});return "ok"}
 if(/claude/i.test(location.hostname))return "claude.ai 版目前無法下載 PDF，紀錄保持不變。";
 const a=document.createElement("a");a.href=URL.createObjectURL(data);a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);return "ok"}
 catch(e){return e&&e.code==="declined"?"已取消下載，紀錄保持不變。":fail}}
+
+/* 匯出頁 */
+let rex={mode:"plan",from:null,to:null};
+function rExp(){const P=plan();rex={mode:"plan",from:0,to:Math.max(0,rLast(P))};rExpShow()}
+function rExpSet(k,v){const P=plan();if(v){const i=dnum(v)-P.s;rex[k]=Math.max(0,Math.min(P.total-1,i))}rExpShow()}
+function rExpRange(){const P=plan();if(rex.mode==="plan")return[0,rLast(P)];return[Math.min(rex.from,rex.to),Math.max(rex.from,rex.to)]}
+function rExpQuick(k){const P=plan(),t=Math.max(0,Math.min(P.total-1,P.t)),d=new Date(today()*864e5);
+rex.from=Math.max(0,t-(k==="week"?d.getUTCDay():d.getUTCDate()-1));rex.to=t;rExpShow()}
+function rExpShow(){const P=plan(),[a,z]=rExpRange(),cus=rex.mode==="custom",date=i=>dstr(P.s+i),st=rStat(P,a,z);
+const inp=(k,l)=>`<h3 class="l"><label for="x${k}">${l}</label></h3><input type="date" id="x${k}" value="${date(rex[k])}" min="${date(0)}" max="${date(P.total-1)}" onchange="rExpSet('${k}',this.value)">`;
+const t=app.scrollTop;
+show(rHead("匯出 PDF","rMain()")+`<h3 class="l">匯出範圍</h3><div class="ch">${[["plan","本次計畫"],["custom","自選範圍"]].map(([k,v])=>`<button class="${rex.mode===k?"on":""}" aria-pressed="${rex.mode===k}" onclick="rex.mode='${k}';rExpShow()">${v}</button>`).join("")}</div>`+
+(cus?inp("from","起始日期")+inp("to","結束日期")+`<div class="ch"><button onclick="rExpQuick('week')">本週</button><button onclick="rExpQuick('month')">本月</button></div>`:"")+
+`<div class="bx">${z<a?"<p>計畫尚未開始，還沒有可匯出的日期。</p>":`<p class="big">${date(a).replace(/-/g,"/")} – ${date(z).replace(/-/g,"/")}</p><p>共 ${z-a+1} 天・完成 ${st.full} 天・已讀 ${st.read} 章</p><p class="mu">含 ${st.notes} 則筆記</p>`}</div>
+<button class="main" ${z<a?"disabled":""} onclick="rExportGo(this)">匯出 PDF</button><p class="mu" id="rm" role="status"></p>`);app.scrollTop=t}
+async function rExportGo(btn){const [a,z]=rExpRange();btn.disabled=true;rm.textContent="製作 PDF 中…";
+const res=await(rex.mode==="plan"?rExport():rExport(a,z));if(!app.contains(btn))return;btn.disabled=false;rm.textContent=res==="ok"?"PDF 已匯出，請到下載項目查看。":res}
 
 /* 經文（測驗時才載入） */
 let bibleP;
