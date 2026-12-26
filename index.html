@@ -388,7 +388,9 @@ obj(p+2,`<</Type/XObject/Subtype/Image/Width 1240/Height 1754/ColorSpace/DeviceR
 const xr=len,total=3+N*3;put(`xref\n0 ${total}\n0000000000 65535 f \n`);for(let n=1;n<total;n++)put(String(off[n]).padStart(10,"0")+" 00000 n \n");put(`trailer\n<</Size ${total}/Root 1 0 R>>\nstartxref\n${xr}\n%%EOF`);
 return new Blob(parts,{type:"application/pdf"})}
 const DL=window.claude&&window.claude.use?window.claude.use("downloads").catch(()=>null):null;
-const DLOK={saved:"已交給手機儲存。iPhone 請在跳出的選單選「儲存到檔案」；Android 請到「下載」資料夾查看。",sent:"已送出下載。如果找不到檔案，請改用「分享」，或長按下方圖片儲存。",no:"這個瀏覽器無法下載，請改用「分享」，或長按下方圖片儲存。",declined:"已取消下載。"};
+const MOBILE=/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
+const DLOK=MOBILE?{saved:"已交給手機處理。",sent:"已送出檔案。如果找不到，請長按下方圖片儲存。",no:"這個瀏覽器無法分享檔案，請長按下方圖片儲存。",declined:"已取消。"}
+:{saved:"已下載。",sent:"已送出下載，請到「下載」資料夾查看。",no:"這個瀏覽器無法下載檔案。",declined:"已取消下載。"};
 async function rDownload(data,filename){try{
 if(DL){const d=await DL;if(!d)return "no";await d.save({filename,data});return "saved"}
 if(/claude/i.test(location.hostname))return "no";
@@ -400,11 +402,12 @@ filename=`讀經進度_${db.cur.replace(/[^\p{L}\p{N} _-]/gu,"")||"挑戰者"}_$
 catch(e){const m=window.rm;if(m)m.textContent="PDF 製作失敗，紀錄保持不變。";return}
 try{file=new File([blob],filename,{type:"application/pdf"});share=!!(navigator.canShare&&navigator.canShare({files:[file]}))}catch(e){}
 show(rHead("PDF 已做好",apply?"rPlan()":"rExpShow()")+`<div class="bx"><p>${filename}</p><p class="mu">共 ${urls.length} 頁</p></div>
-${share?'<button class="main" data-a="share">📤 分享／存到手機</button>':""}<button class="${share?"":"main"}" style="text-align:center" data-a="dl">⬇ 下載 PDF</button><p class="mu" id="rm" role="status"></p>
-${apply?'<button class="danger2" data-a="clear">已存好，清除紀錄並重新開始</button>':""}<p class="hint">找不到檔案時：長按下面的頁面圖片，選「儲存圖片」或「加入照片」。</p>${urls.map((u,i)=>`<img class="pv" src="${u}" alt="讀經進度紀錄第 ${i+1} 頁">`).join("")}`);
+<button class="main" data-a="save">${MOBILE?"📤 分享／存到手機":"⬇ 下載 PDF"}</button><p class="mu" id="rm" role="status"></p>
+${apply?'<button class="danger2" data-a="clear">已存好，清除紀錄並重新開始</button>':""}${MOBILE?'<p class="hint">分享沒有反應時：長按下面的頁面圖片，選「儲存圖片」或「加入照片」。</p>':""}${urls.map((u,i)=>`<img class="pv" src="${u}" alt="讀經進度紀錄第 ${i+1} 頁">`).join("")}`);
 const q=k=>app.querySelector(`[data-a=${k}]`);
-if(share)q("share").onclick=async()=>{try{await navigator.share({files:[file],title:"讀經進度紀錄"});rm.textContent="已分享。"}catch(e){if(e&&e.name!=="AbortError")rm.textContent="無法分享，請改用下載或長按圖片儲存。"}};
-q("dl").onclick=async()=>{const r=await rDownload(blob,filename);if(window.rm)rm.textContent=DLOK[r]};
+q("save").onclick=async()=>{const say=t=>{if(window.rm)rm.textContent=t};
+if(MOBILE&&share){try{await navigator.share({files:[file],title:"讀經進度紀錄"});return say("已分享。")}catch(e){if(e&&e.name==="AbortError")return}}
+say(DLOK[await rDownload(blob,filename)])};
 if(apply)q("clear").onclick=()=>{const c=rDialog(`<p class="big" style="text-align:center">確定清除紀錄？</p><p>清除後無法復原，請先確認 PDF 或圖片已經存好。</p><button class="main" data-a="yes">已存好，清除並重新開始</button><button data-a="no">取消（保留紀錄）</button>`);
 c.querySelector("[data-a=no]").onclick=rClose;c.querySelector("[data-a=yes]").onclick=()=>{rClose();rApply(apply)}}}
 
