@@ -76,6 +76,7 @@ button.bx.today{display:block;text-align:center}button.bx.today span{display:blo
 .cal button{height:44px;margin:0;padding:0;border-radius:8px;border:2px solid transparent;box-shadow:none;font-size:min(.85rem,18px);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1;text-align:center}.cal small{font-size:min(.65rem,12px);white-space:nowrap}
 .cal button.d{background:var(--ok-bg);border-color:var(--ok-line)}.cal button.m{background:var(--no-bg)}.cal button.t{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}.cal button.f{opacity:.65}.cal button.x{opacity:.3}
 .row2{display:flex;gap:8px}.row2 button{flex:1;text-align:center;font-size:min(1rem,19px);white-space:nowrap;padding-left:2px;padding-right:2px}
+.pv{display:block;width:100%;height:auto;margin:8px 0;border:1px solid var(--border);background:#fff;-webkit-touch-callout:default}#app button.danger2{border-color:#ff4d6d;text-align:center}
 .lg{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 14px;font-size:min(.75rem,16px);color:var(--text-muted)}
 textarea.nt{display:block;height:150px;resize:none;border-radius:12px;font-size:.95rem;line-height:1.6;background:var(--deep)}
 .ch,.chs{display:flex;gap:6px;margin:4px 0}.chs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.ch button,.chs button{flex:1;min-width:0;margin:0;text-align:center;border-width:2px;border-radius:12px;padding:6px 2px;font-size:min(.9rem,19px)}.chs button{white-space:nowrap}.ch button.on,.chs button.on{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent);font-weight:700}
@@ -358,10 +359,7 @@ const n=Object.values(r.done).filter(a=>a.length).length,k=Object.values(r.note)
 const o=rDialog(`<p class="big" style="text-align:center">已有讀經紀錄</p><p>儲存新設定會<b style="color:var(--bad-head)">清除所有讀經資料</b>並重新開始，無法復原。</p><p class="mu">有紀錄 ${n} 天・筆記 ${k} 則</p><p>是否先匯出 PDF？</p><button class="main" data-a="pdf">匯出 PDF 後清除</button><button data-a="clear">不匯出，直接清除</button><button data-a="no">取消（保留原設定）</button><p class="mu" role="status"></p>`);
 o.querySelector("[data-a=no]").onclick=rClose;
 o.querySelector("[data-a=clear]").onclick=()=>{rClose();rApply(f)};
-o.querySelector("[data-a=pdf]").onclick=async e=>{const b=e.target,msg=o.querySelector("[role=status]");b.disabled=true;msg.textContent="製作 PDF 中…";const res=await rExport();b.disabled=false;
-if(res!=="ok"){msg.textContent=res;return}
-const c=rDialog(`<p class="big" style="text-align:center">PDF 已匯出</p><p>請先確認檔案已經存好，再清除紀錄。</p><button class="main" data-a="yes">已存好，清除並重新開始</button><button data-a="no">取消（保留紀錄）</button>`);
-c.querySelector("[data-a=no]").onclick=rClose;c.querySelector("[data-a=yes]").onclick=()=>{rClose();rApply(f)}}}
+o.querySelector("[data-a=pdf]").onclick=e=>{e.target.disabled=true;o.querySelector("[role=status]").textContent="製作 PDF 中…";setTimeout(()=>{rClose();rResult(null,null,f)},30)}}
 
 /* PDF：以畫布排版後寫成 A4 PDF（不需外部套件，中文用手機內建字型） */
 const rLast=P=>{const k=[...Object.keys(P.r.done),...Object.keys(P.r.note)].map(Number);return Math.min(P.total-1,Math.max(P.t,k.length?Math.max(...k):-1))};
@@ -381,21 +379,34 @@ if(z0>=a0){row("日期","範圍","狀態",true);for(let i=a0;i<=z0;i++){const k=
 const notes=Object.keys(P.r.note).map(Number).filter(i=>i>=a0&&i<=z0).sort((a,b)=>a-b);
 if(notes.length){y+=30;need(160);text("讀經筆記",36,true);for(const i of notes){y+=14;need(110);text(`${dstr(P.s+i).replace(/-/g,"/")}　${rLabel(P.day(i))}`,28,true);text(P.r.note[i],28,false,false,24)}}
 return pages}
-function rPdf(from,to){const pages=rPages(from,to),enc=new TextEncoder(),parts=[],off=[];let len=0;
+function rPdf(urls){const pages=urls,enc=new TextEncoder(),parts=[],off=[];let len=0;
 const put=v=>{const u=typeof v==="string"?enc.encode(v):v;parts.push(u);len+=u.length},obj=(n,body,stream)=>{off[n]=len;put(`${n} 0 obj\n${body}\n`);if(stream){put("stream\n");put(stream);put("\nendstream\n")}put("endobj\n")};
 put("%PDF-1.4\n");const N=pages.length;obj(1,"<</Type/Catalog/Pages 2 0 R>>");obj(2,`<</Type/Pages/Count ${N}/Kids[${pages.map((_,i)=>3+i*3+" 0 R").join(" ")}]>>`);
-pages.forEach((c,i)=>{const p=3+i*3,bin=atob(c.toDataURL("image/jpeg",.85).split(",")[1]),img=Uint8Array.from(bin,ch=>ch.charCodeAt(0)),cmd="q 595 0 0 842 0 0 cm /I Do Q";
+pages.forEach((u,i)=>{const p=3+i*3,bin=atob(u.split(",")[1]),img=Uint8Array.from(bin,ch=>ch.charCodeAt(0)),cmd="q 595 0 0 842 0 0 cm /I Do Q";
 obj(p,`<</Type/Page/Parent 2 0 R/MediaBox[0 0 595 842]/Resources<</XObject<</I ${p+2} 0 R>>>>/Contents ${p+1} 0 R>>`);obj(p+1,`<</Length ${cmd.length}>>`,cmd);
-obj(p+2,`<</Type/XObject/Subtype/Image/Width ${c.width}/Height ${c.height}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${img.length}>>`,img)});
+obj(p+2,`<</Type/XObject/Subtype/Image/Width 1240/Height 1754/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${img.length}>>`,img)});
 const xr=len,total=3+N*3;put(`xref\n0 ${total}\n0000000000 65535 f \n`);for(let n=1;n<total;n++)put(String(off[n]).padStart(10,"0")+" 00000 n \n");put(`trailer\n<</Size ${total}/Root 1 0 R>>\nstartxref\n${xr}\n%%EOF`);
 return new Blob(parts,{type:"application/pdf"})}
 const DL=window.claude&&window.claude.use?window.claude.use("downloads").catch(()=>null):null;
-async function rExport(from,to){const fail="無法匯出 PDF。請改用 Safari 或 Chrome 開啟後再試（LINE 等內建瀏覽器可能不支援下載）。";
-try{const P=plan(),data=rPdf(from,to),filename=`讀經進度_${db.cur.replace(/[^\p{L}\p{N} _-]/gu,"")||"挑戰者"}_${from!=null?dstr(P.s+from)+"至"+dstr(P.s+to):ymd(new Date())}.pdf`;
-if(DL){const d=await DL;if(!d)return "目前的檢視方式無法下載檔案，紀錄保持不變。";await d.save({filename,data});return "ok"}
-if(/claude/i.test(location.hostname))return "claude.ai 版目前無法下載 PDF，紀錄保持不變。";
-const a=document.createElement("a");a.href=URL.createObjectURL(data);a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);return "ok"}
-catch(e){return e&&e.code==="declined"?"已取消下載，紀錄保持不變。":fail}}
+const DLOK={saved:"已交給手機儲存。iPhone 請在跳出的選單選「儲存到檔案」；Android 請到「下載」資料夾查看。",sent:"已送出下載。如果找不到檔案，請改用「分享」，或長按下方圖片儲存。",no:"這個瀏覽器無法下載，請改用「分享」，或長按下方圖片儲存。",declined:"已取消下載。"};
+async function rDownload(data,filename){try{
+if(DL){const d=await DL;if(!d)return "no";await d.save({filename,data});return "saved"}
+if(/claude/i.test(location.hostname))return "no";
+const a=document.createElement("a");a.href=URL.createObjectURL(data);a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);return "sent"}
+catch(e){return e&&e.code==="declined"?"declined":"no"}}
+function rResult(from,to,apply){let urls,blob,filename,file=null,share=false;
+try{const P=plan();urls=rPages(from,to).map(c=>c.toDataURL("image/jpeg",.85));blob=rPdf(urls);
+filename=`讀經進度_${db.cur.replace(/[^\p{L}\p{N} _-]/gu,"")||"挑戰者"}_${from!=null?dstr(P.s+from)+"至"+dstr(P.s+to):ymd(new Date())}.pdf`}
+catch(e){const m=window.rm;if(m)m.textContent="PDF 製作失敗，紀錄保持不變。";return}
+try{file=new File([blob],filename,{type:"application/pdf"});share=!!(navigator.canShare&&navigator.canShare({files:[file]}))}catch(e){}
+show(rHead("PDF 已做好",apply?"rPlan()":"rExpShow()")+`<div class="bx"><p>${filename}</p><p class="mu">共 ${urls.length} 頁</p></div>
+${share?'<button class="main" data-a="share">📤 分享／存到手機</button>':""}<button class="${share?"":"main"}" style="text-align:center" data-a="dl">⬇ 下載 PDF</button><p class="mu" id="rm" role="status"></p>
+${apply?'<button class="danger2" data-a="clear">已存好，清除紀錄並重新開始</button>':""}<p class="hint">找不到檔案時：長按下面的頁面圖片，選「儲存圖片」或「加入照片」。</p>${urls.map((u,i)=>`<img class="pv" src="${u}" alt="讀經進度紀錄第 ${i+1} 頁">`).join("")}`);
+const q=k=>app.querySelector(`[data-a=${k}]`);
+if(share)q("share").onclick=async()=>{try{await navigator.share({files:[file],title:"讀經進度紀錄"});rm.textContent="已分享。"}catch(e){if(e&&e.name!=="AbortError")rm.textContent="無法分享，請改用下載或長按圖片儲存。"}};
+q("dl").onclick=async()=>{const r=await rDownload(blob,filename);if(window.rm)rm.textContent=DLOK[r]};
+if(apply)q("clear").onclick=()=>{const c=rDialog(`<p class="big" style="text-align:center">確定清除紀錄？</p><p>清除後無法復原，請先確認 PDF 或圖片已經存好。</p><button class="main" data-a="yes">已存好，清除並重新開始</button><button data-a="no">取消（保留紀錄）</button>`);
+c.querySelector("[data-a=no]").onclick=rClose;c.querySelector("[data-a=yes]").onclick=()=>{rClose();rApply(apply)}}}
 
 /* 匯出頁 */
 let rex={mode:"plan",from:null,to:null};
@@ -411,8 +422,7 @@ show(rHead("匯出 PDF","rMain()")+`<h3 class="l">匯出範圍</h3><div class="c
 (cus?inp("from","起始日期")+inp("to","結束日期")+`<div class="ch"><button onclick="rExpQuick('week')">本週</button><button onclick="rExpQuick('month')">本月</button></div>`:"")+
 `<div class="bx">${z<a?"<p>計畫尚未開始，還沒有可匯出的日期。</p>":`<p class="big">${date(a).replace(/-/g,"/")} – ${date(z).replace(/-/g,"/")}</p><p>共 ${z-a+1} 天・完成 ${st.full} 天・已讀 ${st.read} 章</p><p class="mu">含 ${st.notes} 則筆記</p>`}</div>
 <button class="main" ${z<a?"disabled":""} onclick="rExportGo(this)">匯出 PDF</button><p class="mu" id="rm" role="status"></p>`);app.scrollTop=t}
-async function rExportGo(btn){const [a,z]=rExpRange();btn.disabled=true;rm.textContent="製作 PDF 中…";
-const res=await(rex.mode==="plan"?rExport():rExport(a,z));if(!app.contains(btn))return;btn.disabled=false;rm.textContent=res==="ok"?"PDF 已匯出，請到下載項目查看。":res}
+function rExportGo(btn){const [a,z]=rExpRange(),all=rex.mode==="plan";btn.disabled=true;rm.textContent="製作 PDF 中…";setTimeout(()=>{if(app.contains(btn))all?rResult():rResult(a,z)},30)}
 
 /* 經文（測驗時才載入） */
 let bibleP;
