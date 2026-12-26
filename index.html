@@ -423,6 +423,8 @@ o.querySelector("[data-a=pdf]").onclick=e=>{e.target.disabled=true;o.querySelect
 /* PDF：以畫布排版後寫成 A4 PDF（不需外部套件，中文用手機內建字型） */
 const rLast=P=>{const k=[...Object.keys(P.r.done),...Object.keys(P.r.note)].map(Number);return Math.min(P.total-1,Math.max(P.t,k.length?Math.max(...k):-1))};
 function rStat(P,a,z){let full=0,read=0,miss=0,notes=0;for(let i=a;i<=z;i++){read+=P.doneN(i);if(P.full(i))full++;else if(i<P.t)miss++;if((P.r.note[i]||"").trim())notes++}return{full,read,miss,notes}}
+/* 每卷書名只寫一次：創世記 11–13、17 章 */
+function rShort(list){const g=[];for(const [b,c] of list){let x=g[g.length-1];if(!x||x.b!==b)g.push(x={b,r:[]});const l=x.r[x.r.length-1];l&&c===l[1]+1?l[1]=c:x.r.push([c,c])}return g.map(x=>`${BK[x.b]} ${x.r.map(([a,z])=>z>a?a+"–"+z:a).join("、")} ${unit(x.b)}`).join("；")}
 function rPages(from,to){const P=plan(),a0=from??0,z0=to??rLast(P),W=1240,H=1754,M=90,pages=[];let c,x,y;
 const font=(s,b)=>x.font=`${b?"700 ":""}${s}px "Songti TC","Noto Serif TC","Noto Serif CJK TC","PMingLiU",serif`;
 const page=()=>{c=document.createElement("canvas");c.width=W;c.height=H;x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,W,H);x.fillStyle="#222";x.textBaseline="top";pages.push(c);y=M};
@@ -433,8 +435,8 @@ page();text("讀經進度紀錄",48,true,true);text(`挑戰者：${db.cur}　　
 const day=i=>dstr(P.s+i).replace(/-/g,"/");
 if(from!=null)text(`匯出範圍：${day(a0)} – ${day(z0)}`,28,false,true);y+=20;
 const st=rStat(P,a0,z0);text(`摘要：完成 ${st.full} 天，已讀 ${st.read} 章，未讀完 ${st.miss} 天`,30,true);y+=12;
-const cols=[M,M+190,W-M-190,W-M],row=(a,b,d,bold)=>{font(26,bold);const ls=wrap(b,cols[2]-cols[1]-24),h=ls.length*38+14;if(y+h>H-M){page();if(!bold)row("日期","範圍","狀態",true)}font(26,bold);x.strokeStyle="#888";x.lineWidth=1;for(let i=0;i<3;i++)x.strokeRect(cols[i],y,cols[i+1]-cols[i],h);x.fillText(a,cols[0]+12,y+10);ls.forEach((l,i)=>x.fillText(l,cols[1]+12,y+10+i*38));x.fillText(d,cols[2]+12,y+10);y+=h};
-if(z0>=a0){row("日期","範圍","狀態",true);for(let i=a0;i<=z0;i++){const k=P.doneN(i);row(day(i),rLabel(P.day(i)),P.full(i)?"✓ 完成":k?`${k}/${P.day(i).length} 章`:i>P.t?"尚未到":"未讀")}}
+const cols=[M,M+190,W-M-190,W-M],row=(a,b,d,bold,sub)=>{font(26,bold);const main=wrap(b,cols[2]-cols[1]-24),ls=sub?[...main,...wrap(sub,cols[2]-cols[1]-24)]:main,h=ls.length*38+14;if(y+h>H-M){page();if(!bold)row("日期","範圍","狀態",true)}font(26,bold);x.strokeStyle="#888";x.lineWidth=1;for(let i=0;i<3;i++)x.strokeRect(cols[i],y,cols[i+1]-cols[i],h);x.fillText(a,cols[0]+12,y+10);ls.forEach((l,i)=>{x.fillStyle=i<main.length?"#222":"#1d6b45";x.fillText(l,cols[1]+12,y+10+i*38)});x.fillStyle="#222";x.fillText(d,cols[2]+12,y+10);y+=h};
+if(z0>=a0){row("日期","範圍","狀態",true);for(let i=a0;i<=z0;i++){const k=P.doneN(i),part=k&&!P.full(i)?"已讀："+rShort(P.day(i).filter((_,j)=>P.r.done[i].includes(j))):"";row(day(i),rLabel(P.day(i)),P.full(i)?"✓ 完成":k?`${k}/${P.day(i).length} 章`:i>P.t?"尚未到":"未讀",false,part)}}
 const notes=Object.keys(P.r.note).map(Number).filter(i=>i>=a0&&i<=z0).sort((a,b)=>a-b);
 if(notes.length){y+=30;need(160);text("讀經筆記",36,true);for(const i of notes){y+=14;need(110);text(`${dstr(P.s+i).replace(/-/g,"/")}　${rLabel(P.day(i))}`,28,true);text(P.r.note[i],28,false,false,24)}}
 return pages}
