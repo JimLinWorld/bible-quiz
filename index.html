@@ -77,6 +77,7 @@ button.bx.today{display:block;text-align:center}button.bx.today span{display:blo
 .cal button.d{background:var(--ok-bg);border-color:var(--ok-line)}.cal button.m{background:var(--no-bg)}.cal button.t{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}.cal button.f{opacity:.65}.cal button.x{opacity:.3}
 .row2{display:flex;gap:8px}.row2 button{flex:1;text-align:center;font-size:min(1rem,19px);white-space:nowrap;padding-left:2px;padding-right:2px}
 .pv{display:block;width:100%;height:auto;margin:8px 0;border:1px solid var(--border);background:#fff;-webkit-touch-callout:default}#app button.danger2{border-color:#ff4d6d;text-align:center}
+body{min-height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}#app{overscroll-behavior:contain}.hd2.fix{position:sticky;top:-10px;z-index:2;background:var(--bg-card);margin:-10px -4px 0;padding:10px 4px 6px}
 .lg{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 14px;font-size:min(.75rem,16px);color:var(--text-muted)}
 textarea.nt{display:block;height:150px;resize:none;border-radius:12px;font-size:.95rem;line-height:1.6;background:var(--deep)}
 .ch,.chs{display:flex;gap:6px;margin:4px 0}.chs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.ch button,.chs button{flex:1;min-width:0;margin:0;text-align:center;border-width:2px;border-radius:12px;padding:6px 2px;font-size:min(.9rem,19px)}.chs button{white-space:nowrap}.ch button.on,.chs button.on{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent);font-weight:700}
@@ -132,7 +133,7 @@ const save=()=>{try{localStorage.setItem("bq3",JSON.stringify(db))}catch(e){}};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
 const me=()=>db.p[db.cur],done=p=>Object.keys(p.card).length,theme=n=>K[n%K.length],tier=n=>n<33?0:n<66?1:2;
 const R=["慕道友","門徒","同工","忠心僕人","智慧長者","得勝勇士"],rank=p=>R[Math.min(5,done(p)/20|0)];
-function show(h,n){app.classList.remove("answered","hurt");const c=COL[n==null?0:n%6];document.body.style.setProperty("--a",c[0]);document.body.style.setProperty("--b",c[1]);app.innerHTML=h;scrollTo(0,0)}
+function show(h,n){app.classList.remove("answered","hurt");const c=COL[n==null?0:n%6];document.body.style.setProperty("--a",c[0]);document.body.style.setProperty("--b",c[1]);app.innerHTML=h;app.scrollTop=0;scrollTo(0,0)}
 function login(){show(`<div class="topbar"><button class="gear" onclick="openSettings()" aria-haspopup="dialog">⚙ 設定</button></div><div class="plate hero"><span class="dec" style="left:9px;top:9px">✦</span><span class="dec" style="right:9px;top:9px">✦</span><span class="dec" style="left:9px;bottom:9px">✦</span><span class="dec" style="right:9px;bottom:9px">✦</span><div class="emb" aria-hidden="true">📖</div><h1>聖經問答旅程</h1></div><div class="who"><label for="nm">挑戰者</label><input id="nm" maxlength="20" placeholder="請輸入你的名字" autocomplete="off" enterkeyhint="go" oninput="cnt.textContent=this.value.length" onkeydown="if(event.key==='Enter'&&!event.isComposing)start()"><small><span id="cnt">0</span> / 20</small><button class="main" onclick="start()">開始挑戰</button></div>`+(Object.keys(db.p).length?`<p class="again">繼續挑戰</p>`:"")+Object.keys(db.p).map((n,i)=>`<button onclick="sw(${i})">${esc(n)}</button>`).join(""))}
 function start(){const n=nm.value.trim().slice(0,20);if(!n)return nm.focus();if(!Object.hasOwn(db.p,n))db.p[n]={card:{}};db.cur=n;save();home()}
 function sw(i){db.cur=Object.keys(db.p)[i];save();home()}
@@ -336,7 +337,7 @@ show(rHead(`${d.getUTCMonth()+1} 月 ${d.getUTCDate()} 日`,"rMain()")+`<div cla
 <button class="main" onclick="rAll(${i})">${all?"✓ 已完成（點此取消）":"✓ 標記當日讀經完成"}</button>
 <h3 class="l"><label for="rn">讀經筆記</label></h3><textarea id="rn" class="nt" maxlength="1000" placeholder="寫下今天的領受…" oninput="rNote(${i},this.value)">${esc(note)}</textarea><p class="mu" style="text-align:right"><span id="rc">${note.length}</span> / 1000　自動儲存</p><button style="text-align:center" onclick="rQuiz(${i})">用這天範圍出題 ▶</button>`)}
 function rTick(i,k){const r=me().read,a=r.done[i]||(r.done[i]=[]),x=a.indexOf(k);x<0?a.push(k):a.splice(x,1);if(!a.length)delete r.done[i];save();const t=app.scrollTop;rDay(i);app.scrollTop=t}
-function rAll(i){const P=plan();if(P.full(i))delete P.r.done[i];else P.r.done[i]=P.day(i).map((_,k)=>k);save();rDay(i)}
+function rAll(i){const P=plan();if(P.full(i))delete P.r.done[i];else P.r.done[i]=P.day(i).map((_,k)=>k);save();const t=app.scrollTop;rDay(i);app.scrollTop=t}
 function rNote(i,v){const r=me().read;if(v.trim())r.note[i]=v;else delete r.note[i];save();rc.textContent=v.length}
 
 /* 計畫設定 */
@@ -401,10 +402,10 @@ try{const P=plan();urls=rPages(from,to).map(c=>c.toDataURL("image/jpeg",.85));bl
 filename=`讀經進度_${db.cur.replace(/[^\p{L}\p{N} _-]/gu,"")||"挑戰者"}_${from!=null?dstr(P.s+from)+"至"+dstr(P.s+to):ymd(new Date())}.pdf`}
 catch(e){const m=window.rm;if(m)m.textContent="PDF 製作失敗，紀錄保持不變。";return}
 try{file=new File([blob],filename,{type:"application/pdf"});share=!!(navigator.canShare&&navigator.canShare({files:[file]}))}catch(e){}
-show(rHead("PDF 已做好",apply?"rPlan()":"rExpShow()")+`<div class="bx"><p>${filename}</p><p class="mu">共 ${urls.length} 頁</p></div>
+show(rHead("PDF 已做好",apply?"rPlan()":"rExpShow()").replace('class="hd2"','class="hd2 fix"')+`<div class="bx"><p>${filename}</p><p class="mu">共 ${urls.length} 頁</p></div>
 <button class="main" data-a="save">${MOBILE?"📤 分享／存到手機":"⬇ 下載 PDF"}</button><p class="mu" id="rm" role="status"></p>
-${apply?'<button class="danger2" data-a="clear">已存好，清除紀錄並重新開始</button>':""}${MOBILE?'<p class="hint">分享沒有反應時：長按下面的頁面圖片，選「儲存圖片」或「加入照片」。</p>':""}${urls.map((u,i)=>`<img class="pv" src="${u}" alt="讀經進度紀錄第 ${i+1} 頁">`).join("")}`);
-const q=k=>app.querySelector(`[data-a=${k}]`);
+${apply?'<button class="danger2" data-a="clear">已存好，清除紀錄並重新開始</button>':""}${MOBILE?'<p class="hint">分享沒有反應時：長按下面的頁面圖片，選「儲存圖片」或「加入照片」。</p>':""}${urls.map((u,i)=>`<img class="pv" width="1240" height="1754" src="${u}" alt="讀經進度紀錄第 ${i+1} 頁">`).join("")}`);
+const q=k=>app.querySelector(`[data-a=${k}]`);requestAnimationFrame(()=>{app.scrollTop=0;scrollTo(0,0);app.scrollIntoView({block:"start"})});
 q("save").onclick=async()=>{const say=t=>{if(window.rm)rm.textContent=t};
 if(MOBILE&&share){try{await navigator.share({files:[file],title:"讀經進度紀錄"});return say("已分享。")}catch(e){if(e&&e.name==="AbortError")return}}
 say(DLOK[await rDownload(blob,filename)])};
@@ -413,7 +414,7 @@ c.querySelector("[data-a=no]").onclick=rClose;c.querySelector("[data-a=yes]").on
 
 /* 匯出頁 */
 let rex={mode:"plan",from:null,to:null};
-function rExp(){const P=plan();rex={mode:"plan",from:0,to:Math.max(0,rLast(P))};rExpShow()}
+function rExp(){app.scrollTop=0;const P=plan();rex={mode:"plan",from:0,to:Math.max(0,rLast(P))};rExpShow()}
 function rExpSet(k,v){const P=plan();if(v){const i=dnum(v)-P.s;rex[k]=Math.max(0,Math.min(P.total-1,i))}rExpShow()}
 function rExpRange(){const P=plan();if(rex.mode==="plan")return[0,rLast(P)];return[Math.min(rex.from,rex.to),Math.max(rex.from,rex.to)]}
 function rExpQuick(k){const P=plan(),t=Math.max(0,Math.min(P.total-1,P.t)),d=new Date(today()*864e5);
@@ -482,7 +483,7 @@ if(rqz.mode==="today")return ti==null?[]:P.day(ti);
 if(rqz.mode==="week"){if(ti==null)return[];const s=Math.max(0,ti-new Date(today()*864e5).getUTCDay());return P.list.slice(s*P.r.per,(ti+1)*P.r.per)}
 if(rqz.mode==="read")return Object.entries(P.r.done).sort((a,b)=>a[0]-b[0]).flatMap(([i,a])=>P.day(+i).filter((_,k)=>a.includes(k)));
 const a=Math.min(rqz.from,rqz.to),z=Math.max(rqz.from,rqz.to);return P.list.slice(a,z+1)}
-function rQuiz(day){const P=plan();if(day!=null){rqz.mode="day";rqz.day=day}else if(rqz.mode==="day")rqz.mode="today";
+function rQuiz(day){app.scrollTop=0;const P=plan();if(day!=null){rqz.mode="day";rqz.day=day}else if(rqz.mode==="day")rqz.mode="today";
 if(rqz.from==null||rqz.from>=P.list.length||rqz.to>=P.list.length){const i=Math.max(0,Math.min(P.total-1,P.t));rqz.from=0;rqz.to=Math.min(P.list.length-1,(i+1)*P.r.per-1)}
 rSet()}
 function rPick(w,b,c){const P=plan(),i=P.list.findIndex(x=>x[0]===b&&x[1]===c);rqz[w]=i<0?P.list.findIndex(x=>x[0]===b):i;rSet()}
