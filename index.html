@@ -92,7 +92,8 @@ h3.l{margin:8px 0 2px;font-size:.9rem}.stp{display:flex;align-items:center;gap:8
 .qz .cnt{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:6px 0}.qz .cnt button{margin:0;text-align:center;padding:10px 0;font-size:min(1.15rem,26px);font-weight:700}.qz p{text-align:center;margin:4px 0}
 input[type=date]{-webkit-appearance:none;appearance:none;display:block;box-sizing:border-box;width:100%;max-width:100%;min-width:0;height:2.9rem;margin:4px 0;text-align:left;color-scheme:inherit}input[type=date]::-webkit-date-and-time-value{text-align:left;margin:0;min-height:1.35em}input[type=date]::-webkit-calendar-picker-indicator{margin-left:auto}.stp button,.cal button{touch-action:manipulation}.stp button{flex:none;height:2.6rem;padding:0;line-height:1}.ch button{white-space:nowrap}.sel2{display:flex;align-items:center;gap:6px;margin:4px 0}.sel2 select{font:inherit;font-size:min(.95rem,19px);flex:1;min-width:0;padding:8px;border-radius:12px;border:2px solid var(--border);background:var(--btn);color:var(--text-main)}
 .dlg{position:fixed;inset:0;z-index:20;background:#000b;display:flex;overflow-y:auto;padding:18px}.dlg>div{margin:auto;width:100%;max-width:400px;background:var(--bg-card);color:var(--text-main);border:2px solid var(--accent);border-radius:18px;padding:14px}.dlg button{text-align:center}
-#app button.wide{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:2px 10px;text-align:center;border:1px solid var(--accent);border-radius:10px;margin:0 0 8px;padding:8px}.wide small{font-size:.75rem;color:var(--text-muted)}
+#app button.wide.rbig{display:flex;align-items:center;gap:12px;text-align:left;border:2px solid var(--accent);border-radius:18px;margin:0 0 8px;padding:12px 16px;line-height:1.35}.rbig .ic{flex:none;font-size:2.1rem}.rbig .tx{flex:1;min-width:0;display:block}.rbig b{display:block;font-size:1.25rem}.rbig small{display:block;font-size:.85rem;color:var(--text-muted)}.rbig .ar{flex:none;font-size:1.4rem;color:var(--accent)}.rbig .pb{display:block;height:8px;margin:6px 0 2px;border-radius:9px;overflow:hidden;background:color-mix(in srgb,var(--accent) 22%,transparent)}.rbig .pb i{display:block;height:100%;background:var(--accent)}
+@media (max-height:700px){#app button.wide.rbig{padding:4px 14px;margin-bottom:6px;line-height:1.25}.rbig .ic{font-size:1.7rem}.rbig b{font-size:1.05rem}.rbig .pb{height:6px;margin:3px 0 1px}}
 @media (orientation:landscape) and (max-height:560px){
 #app{max-width:min(900px,calc(100% - 12px - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px)))}
 /* 首頁 */
@@ -600,6 +601,7 @@ show(`<h1>讀完了，很好！</h1><div class="bx" style="text-align:center"><p
 
 /* 首頁入口 */
 const homeR=home;home=function(pg){homeR(pg);const t=app.querySelector(".tiles");if(!t)return;const P=plan(),b=document.createElement("button");b.className="wide";b.onclick=readingOpen;
-b.innerHTML=`📅 讀經進度<small>${P?(P.t>=0&&P.t<P.total?"今日："+rLabel(P.day(P.t)):"查看月曆"):"設定讀經計畫"}</small>`;t.before(b)};
+const on=P&&P.t>=0&&P.t<P.total,n=on?P.day(P.t).length:0,k=on?P.doneN(P.t):0;b.classList.add("rbig");
+b.innerHTML=`<span class="ic" aria-hidden="true">📅</span><span class="tx"><b>讀經進度</b><small>${P?(on?"今日："+rLabel(P.day(P.t)):"查看月曆"):"設定讀經計畫"}</small>${on?`<span class="pb" aria-hidden="true"><i style="width:${(k/n*100).toFixed(0)}%"></i></span><small>今日已讀 ${k} / ${n} 章</small>`:""}</span><span class="ar" aria-hidden="true">›</span>`;t.before(b)};
 db.p[db.cur]?home():login();
 </script></body></html>
