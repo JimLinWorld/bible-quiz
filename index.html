@@ -99,6 +99,13 @@ input[type=date]{-webkit-appearance:none;appearance:none;display:block;box-sizin
 @media (max-height:700px){#app button.wide.rbig{padding:4px 14px;margin-bottom:6px;line-height:1.25}.rbig .ic{font-size:1.7rem}.rbig b{font-size:1.05rem}.rbig .pb{height:6px;margin:3px 0 1px}}
 .seg i{height:8px;border-radius:4px;background:color-mix(in srgb,var(--text-muted) 35%,transparent);box-shadow:none}.seg i.ok{background:var(--ok-line,#6fbf73)}.seg i.no{background:var(--no-line,#e8776d)}.seg i.now{background:var(--accent);box-shadow:none}
 #top .num{color:var(--text-muted)}.hearts{display:flex;gap:2px}.hearts svg{width:19px;height:19px;fill:#ff4d6d}.hearts svg.x{fill:none;stroke:var(--text-muted);stroke-width:2}
+.op.sel{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent);background:color-mix(in srgb,var(--accent) 22%,var(--btn));font-weight:700}
+/* 確認按鈕固定在畫面最下方：內容少時推到底，內容多時黏在底部 */
+#ops:has(>.cfm){display:flex;flex-direction:column}
+@media not all and (orientation:landscape) and (max-height:560px){#app:has(>#ops>.cfm){display:flex;flex-direction:column}#app:has(>#ops>.cfm)>*{flex:none}#app>#ops:has(>.cfm){flex:1 0 auto}}
+.cfm{position:sticky;bottom:-12px;margin:auto -4px -12px;padding:6px 4px 12px;background:linear-gradient(transparent,var(--bg-card) 30%)}.cfm button{margin:0;text-align:center;font-size:1.1rem}.cfm button:disabled{opacity:.45;box-shadow:none;cursor:default}
+.set button.up{display:inline-block;width:auto;min-height:32px;margin:0 0 0 8px;padding:3px 14px;border-width:1px;border-radius:999px;font-size:.8rem;vertical-align:middle;text-align:center}.set .ups{display:block;min-height:1.3em;color:var(--good-text)}.set .about br+.ups+br{display:none}
+.uptoast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:30;width:max-content;max-width:calc(100% - 32px);padding:8px 16px;border-radius:14px;background:var(--text-main);color:var(--bg-main);font-size:.9rem}
 @media (orientation:landscape) and (max-height:560px){
 #app{max-width:min(900px,calc(100% - 12px - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px)))}
 /* 首頁：左邊名牌、讀經天地與小按鈕，右邊闖關挑戰 */
@@ -139,8 +146,10 @@ input[type=date]{-webkit-appearance:none;appearance:none;display:block;box-sizin
 #app .pv{max-width:460px;margin:8px auto}
 }
 </style></head><body><main id="app"></main>
-<script src="levels.js"></script>
-<script src="cards.js"></script>
+<script src="levels.js?v=082b7be4fb"></script>
+<script>window.LEVELDATA||document.write('<script src="levels.js"><\/script>')</script>
+<script src="cards.js?v=f459f84539"></script>
+<script>window.CARDDATA||document.write('<script src="cards.js"><\/script>')</script>
 <script>
 // 格式：敘述|答案；類別 p人物 l地點 t事物 n數字
 const F={
@@ -304,7 +313,7 @@ const markQ=(q,ok)=>{const s=(me().qs||={})[q.id]||=[0,0];if(!ok)s[0]++;s[1]++;s
 function play(n){g={n,q:drawQ(LEVELS[n].questions,10),k:0,ok:0,bad:[],t:Date.now()};ask()}
 const HEART=x=>`<svg viewBox="0 0 24 24" class="${x?"":"x"}" aria-hidden="true"><path d="M12 20.5C5 15.5 2.5 12 2.5 8.5a4.8 4.8 0 0 1 9.5-1.6 4.8 4.8 0 0 1 9.5 1.6c0 3.500-2.500 7-9.5 12z"/></svg>`;
 const hud=()=>{const r=g.res||[],left=3-g.bad.length;return `<div class="seg" role="img" aria-label="第 ${g.k+1} 題，共 ${g.q.length} 題，答對 ${g.ok} 題，答錯 ${g.bad.length} 題">${g.q.map((q,i)=>`<i class="${r[i]===true?"ok":r[i]===false?"no":i===g.k?"now":""}"></i>`).join("")}</div><span class="num">${g.k+1}/${g.q.length}</span><span class="hearts" role="img" aria-label="剩 ${left} 顆愛心">${[0,1,2].map(i=>HEART(i<left)).join("")}</span>`};
-function ask(){app.classList.remove("hurt");const x=g.q[g.k];g.lock=false;g.o=mix(x.options);show(`<div class="qbar"><button class="back" onclick="home()" aria-label="離開本關">‹ 離開</button><div id="top">${hud()}</div></div><p class="lv">${LEVELS[g.n].levelTitle}</p><div class="card"><p class="q">${x.question}</p></div><div id="ops">${g.o.map((o,j)=>`<button class="op" onclick="answer(${j})">${o}</button>`).join("")}</div>`,g.n)}
+function ask(){app.classList.remove("hurt");const x=g.q[g.k];g.lock=false;g.o=mix(x.options);show(`<div class="qbar"><button class="back" onclick="home()" aria-label="離開本關">‹ 離開</button><div id="top">${hud()}</div></div><p class="lv">${LEVELS[g.n].levelTitle}</p><div class="card"><p class="q">${x.question}</p></div><div id="ops">${g.o.map((o,j)=>`<button class="op" onclick="pickOp(${j})" aria-pressed="false">${o}</button>`).join("")}${cfmBar()}</div>`,g.n)}
 const box=(c,t,v)=>!v?"":`<div class="card" style="background:${c};text-align:left"><b>${t}</b>　${v}</div>`;
 const detail=x=>box("var(--box1)","出處",x.reference)+box("var(--box2)","經文",x.fullVerse)+box("var(--box3)","事件背景",x.eventSummary)+box("var(--box4)","屬靈寓意",x.moralLesson);
 function answer(j){if(g.lock)return;g.lock=true;const x=g.q[g.k],a=x.options[x.answerIndex],ok=g.o[j]===a;ok?g.ok++:g.bad.push(x);(g.res||=[])[g.k]=ok;markQ(x,ok);const over=g.bad.length>=3;if(!ok){app.classList.add("hurt")}document.getElementById("top").innerHTML=hud();document.getElementById("ops").innerHTML=`${ok?`<p role="status"><b>✅ 答對了！</b><br>正解：${a}</p>`:`<div class="bad" role="alert"><h2>${over?"❌ 第 3 次答錯":`❌ 答錯了！剩 ${3-g.bad.length} 顆愛心`}</h2><p>✖ 你選的：<s>${g.o[j]}</s></p><p class="yes">✔ 正確答案：<b>${a}</b></p></div>`}${detail(x)}${ctxBtn(x,"openContext(g.q[g.k],this)")}<button onclick="fav('${x.id}',this)">${(me().fav||[]).includes(x.id)?"★ 已收藏":"☆ 收藏金句"}</button><button class="main" onclick="${over?"fail()":"next()"}">${over?"查看結果":g.k<g.q.length-1?"下一題":"看成績"}</button>`}
@@ -334,7 +343,7 @@ let theme_=lget(TK)||"default";
 const dark_=matchMedia("(prefers-color-scheme: dark)");const applyTheme=()=>{const r=document.documentElement,v=theme_==="auto"?(dark_.matches?"starry":"dawn"):theme_;if(r.dataset.theme!==v)r.dataset.theme=v;const n=document.getElementById("an");if(n){n.hidden=theme_!=="auto";n.textContent=dark_.matches?"偵測到深色模式，使用「星夜」":"偵測到淺色模式，使用「晨光」"}};applyTheme();dark_.addEventListener&&dark_.addEventListener("change",applyTheme);
 new MutationObserver(applyTheme).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
 function setTheme(t){theme_=t;lset(TK,t);applyTheme();document.querySelectorAll(".tg button").forEach(b=>{const on=b.dataset.t===t;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});applyTheme()}
-function openSettings(){const o=document.createElement("div");o.className="mask";o.innerHTML=`<div class="set" role="dialog" aria-modal="true" aria-labelledby="st"><div class="hd"><h2 id="st">遊戲設定</h2><button class="x" aria-label="關閉">×</button></div><h3>外觀主題</h3><p id="an" role="status" hidden></p><div class="tg">${THEME_LIST.map(([t,n,bg,ac])=>`<button data-t="${t}"><span class="dot" style="background:linear-gradient(135deg,${bg} 50%,${ac} 50%)"></span>${n}</button>`).join("")}</div><h3>字體大小</h3><div class="fz" role="group" aria-label="字體大小">${[["std","標準"],["big","大"],["xl","特大"]].map(([k,n])=>`<button data-f="${k}">${n}</button>`).join("")}</div><h3><label for="pn">玩家名稱</label></h3><div class="nr"><input type="text" id="pn" maxlength="12" autocomplete="off" placeholder="旅人"><button class="main" id="ps">儲存</button></div><p class="msg" role="status"></p><button class="sw">切換挑戰者</button><p class="about">聖經問答旅程 v1.0.1<br>© 2026 Jim Lin. All Rights Reserved.</p></div>`;
+function openSettings(){const o=document.createElement("div");o.className="mask";o.innerHTML=`<div class="set" role="dialog" aria-modal="true" aria-labelledby="st"><div class="hd"><h2 id="st">遊戲設定</h2><button class="x" aria-label="關閉">×</button></div><h3>外觀主題</h3><p id="an" role="status" hidden></p><div class="tg">${THEME_LIST.map(([t,n,bg,ac])=>`<button data-t="${t}"><span class="dot" style="background:linear-gradient(135deg,${bg} 50%,${ac} 50%)"></span>${n}</button>`).join("")}</div><h3>字體大小</h3><div class="fz" role="group" aria-label="字體大小">${[["std","標準"],["big","大"],["xl","特大"]].map(([k,n])=>`<button data-f="${k}">${n}</button>`).join("")}</div><h3><label for="pn">玩家名稱</label></h3><div class="nr"><input type="text" id="pn" maxlength="12" autocomplete="off" placeholder="旅人"><button class="main" id="ps">儲存</button></div><p class="msg" role="status"></p><button class="sw">切換挑戰者</button><p class="about">聖經問答旅程 v1.0.2<button class="up" type="button">更新</button><br><span class="ups" role="status"></span><br>© 2026 Jim Lin. All Rights Reserved.</p></div>`;
 const i=o.querySelector("#pn"),m=o.querySelector(".msg");let tm;i.value=db.cur||lget(NK)||"旅人";
 const close=()=>{o.remove();removeEventListener("keydown",esc_)},esc_=e=>{if(e.key==="Escape")close()};addEventListener("keydown",esc_);
 const say=(t,err)=>{clearTimeout(tm);m.textContent=t;m.className="msg"+(err?" err":"");m.style.opacity=1;if(!err)tm=setTimeout(()=>m.style.opacity=0,1500)};
@@ -499,7 +508,7 @@ function rExportGo(btn){const [a,z]=rExpRange(),all=rex.mode==="plan";btn.disabl
 
 /* 經文（測驗時才載入） */
 let bibleP;
-function loadBible(){return window.BIBLE?Promise.resolve():bibleP||(bibleP=new Promise((ok,no)=>{const s=document.createElement("script");s.src="bible.js";s.onload=ok;s.onerror=()=>{bibleP=null;s.remove();no()};document.head.appendChild(s)}))}
+function loadBible(){return window.BIBLE?Promise.resolve():bibleP||(bibleP=new Promise((ok,no)=>{const s=document.createElement("script");s.src="bible.js"+(/^http/.test(location.protocol)?"?v="+FILEV.bible:"");s.onload=ok;s.onerror=()=>{bibleP=null;s.remove();no()};document.head.appendChild(s)}))}
 
 /* 出題 */
 const TERMS={
@@ -574,7 +583,7 @@ try{await loadBible()}catch(e){msg.textContent="經文檔載入失敗。請確�
 if(!msg.isConnected)return;const q=rBuild(list,rqz.count);if(!q.length)return msg.textContent="這個範圍出不了題，請擴大範圍。";
 if(dlg)dlg.close();rg={q,k:0,ok:0,bad:[],label};rAsk()}
 const rBar=()=>`<div class="qbar"><button class="back" onclick="qzLeave()" aria-label="離開測驗">‹ 離開</button><div id="top"><div class="seg" role="img" aria-label="第 ${rg.k+1} 題，共 ${rg.q.length} 題">${rg.q.length>12?`<i class="done" style="flex:${rg.k||.001}"></i><i style="flex:${rg.q.length-rg.k}"></i>`:rg.q.map((_,i)=>`<i class="${i<rg.k?"done":i===rg.k?"now":""}"></i>`).join("")}</div><span class="num">${rg.k+1} / ${rg.q.length}</span></div></div><p class="lv">讀經測驗・${rg.label}</p>${rg.q.length<rqz.count&&!rg.k?`<p class="hint">這個範圍可出 ${rg.q.length} 題</p>`:""}`;
-function rAsk(){const x=rg.q[rg.k];rg.lock=false;rg.o=mix(x.options);show(rBar()+`<div class="card"><p class="q">${x.question}</p></div><div id="ops">${rg.o.map((o,j)=>`<button class="op" onclick="rAnswer(${j})">${o}</button>`).join("")}</div>`)}
+function rAsk(){const x=rg.q[rg.k];rg.lock=false;rg.o=mix(x.options);show(rBar()+`<div class="card"><p class="q">${x.question}</p></div><div id="ops">${rg.o.map((o,j)=>`<button class="op" onclick="pickOp(${j})" aria-pressed="false">${o}</button>`).join("")}${cfmBar(1)}</div>`)}
 const rFaved=x=>(me().fav||[]).includes(x.id);
 function rAnswer(j){if(rg.lock)return;rg.lock=true;const x=rg.q[rg.k],a=x.options[x.answerIndex],ok=rg.o[j]===a;ok?rg.ok++:rg.bad.push(x);
 ops.innerHTML=`${ok?`<p role="status"><b>✅ 答對了！</b><br>正解：${a}</p>`:`<div class="bad" role="alert"><h2>❌ 答錯了！</h2><p>✖ 你選的：<s>${rg.o[j]}</s></p><p class="yes">✔ 正確答案：<b>${a}</b></p></div>`}${detail(x)}${ctxBtn(x,"openContext(rg.q[rg.k],this)")}<button onclick="rFav(this)">${rFaved(x)?"★ 已收藏":"☆ 收藏金句"}</button><button class="main" onclick="rNext()">${rg.k<rg.q.length-1?"下一題":"看成績"}</button>`}
@@ -618,5 +627,20 @@ const ch=sec("play","🎯 闖關挑戰",[q("button.go")||q(".alldone"),grp,q(".g
 const[fv,cd]=t.querySelectorAll("button"),mini=(btn,label)=>{const n=btn.querySelector("b").textContent;btn.className="mini";btn.innerHTML=`${label} <b>${n}</b>`;return btn};
 const row=document.createElement("div");row.className="row3";row.append(mini(cd,'<span aria-hidden="true">🃏</span> 經文卡'),mini(fv,'<span aria-hidden="true">📖</span> 金句'));
 t.replaceWith(ch,sec("study","📖 讀經天地",[b]),row)};
+/* 選答案（可改選）→ 按確認才送出 */
+function pickOp(j){const B=[...app.querySelectorAll("#ops .op")];B.forEach((b,i)=>{b.classList.toggle("sel",i===j);b.setAttribute("aria-pressed",i===j)});const c=app.querySelector("#ops .cfm button");c.disabled=false;c.onclick=()=>(c.dataset.r?rAnswer:answer)(j)}
+/* 作答後的「下一題／看成績」同樣固定在最下面 */
+const dockNext=()=>{const b=app.querySelector("#ops>button.main:last-child");if(!b)return;const d=document.createElement("div");d.className="cfm";b.before(d);d.append(b)};
+const answer0=answer;answer=function(j){answer0(j);dockNext()};const rAnswer0=rAnswer;rAnswer=function(j){rAnswer0(j);dockNext()};
+const cfmBar=r=>`<div class="cfm"><button class="main" type="button" disabled${r?' data-r="1"':""}>確認</button></div>`;
+const APP_VER="1.0.2",FILEV={"levels": "082b7be4fb", "cards": "f459f84539", "bible": "8d747d6d83"};
+// 略過瀏覽器暫存抓最新網頁；三個資料檔的內容代碼寫在網頁裡，檔案有變網頁內容就會不同。抓不到（例如本機開啟）就直接重新載入。紀錄不受影響
+async function refreshApp(b,m){b.disabled=true;m.textContent="檢查中…";let same=false,ver="";
+if(/^http/.test(location.protocol)){try{const r=await fetch(location.href,{cache:"reload"});if(r.ok){const own=d=>[...d.querySelectorAll("script:not([src]),style")].map(e=>e.textContent.replace(/\r/g,"").trim()),now=new Set(own(document)),t=await r.text(),N=own(new DOMParser().parseFromString(t,"text/html"));same=N.length>1&&N.every(x=>now.has(x));ver=(t.match(/const APP_VER="([^"]+)"/)||[])[1]||""}}
+catch(e){if(navigator.onLine===false){m.textContent="目前沒有網路，請連線後再試";b.disabled=false;return}}}
+if(same){m.textContent=`已是最新版本（v${APP_VER}）`;b.disabled=false;return}
+m.textContent=ver&&ver!==APP_VER?`發現新版本 v${ver}，更新中…`:"更新中…";try{sessionStorage.setItem("bq_up","1")}catch(e){}location.reload()}
+document.addEventListener("click",e=>{const b=e.target.closest(".set button.up");if(b)refreshApp(b,b.parentNode.querySelector(".ups"))});
+try{if(sessionStorage.getItem("bq_up")){sessionStorage.removeItem("bq_up");const t=document.createElement("div");t.className="uptoast";t.setAttribute("role","status");t.textContent=`網頁已重新載入（v${APP_VER}）`;document.body.append(t);setTimeout(()=>t.remove(),3000)}}catch(e){}
 db.p[db.cur]?home():login();
 </script></body></html>
